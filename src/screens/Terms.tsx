@@ -21,7 +21,7 @@ export default function Terms({ onBack }: Props) {
         <p className="legal-eyebrow">Terms of use</p>
         <h1>A fair bench for draft-to-publish</h1>
         <p className="legal-lede">
-          Short terms for writers using Quillbench in this soft launch. Not a wall of legalese —
+          Short terms for writers using Quillbench in this soft launch. Not a wall of legalese, 
           the spirit is: use the tools, keep your voice, and know what’s still cooking.
         </p>
 
@@ -58,7 +58,7 @@ export default function Terms({ onBack }: Props) {
           <h2>Your writing stays yours</h2>
           <p>
             Quillbench does <strong>not</strong> auto-rewrite your novel. Grammar and editing
-            surfaces offer notes and a status board — you decide what to keep. You own your
+            surfaces offer notes and a status board, you decide what to keep. You own your
             manuscript and exports.
           </p>
         </section>

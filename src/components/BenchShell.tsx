@@ -156,7 +156,7 @@ export default function BenchShell({
       setNote(`Downloaded backup (${bookCount} book${bookCount === 1 ? "" : "s"}).`);
     } catch (e) {
       const why = e instanceof Error && e.message.trim() ? e.message : "storage or download blocked";
-      setNote(`Could not download backup — ${why}.`);
+      setNote(`Could not download backup, ${why}.`);
     }
   }
 
@@ -277,10 +277,10 @@ export default function BenchShell({
                 <>
                   <p className="bench-panel-kicker">Open book</p>
                   <h2 className="bench-panel-title">{activeBookTitle || activeBook?.title || "Untitled"}</h2>
-                  <p className="bench-panel-lede">Chapters in this manuscript — one book at a time.</p>
+                  <p className="bench-panel-lede">Chapters in this manuscript, one book at a time.</p>
                   {chapters.length === 0 ? (
                     <p className="bench-panel-empty">
-                      No chapters yet. Type, paste, or Scan pages in Write — the list updates here.
+                      No chapters yet. Type, paste, or Scan pages in Write, the list updates here.
                     </p>
                   ) : (
                     <ol className="bench-file-list">
@@ -366,7 +366,7 @@ export default function BenchShell({
           {section === "saved" ? (
             <div className="bench-panel-saved">
               <h2 className="bench-panel-title">Works in Progress</h2>
-              <p className="bench-panel-lede">Books on this bench — not a shared shelf.</p>
+              <p className="bench-panel-lede">Books on this bench, not a shared shelf.</p>
               {books.length === 0 ? (
                 <div className="bench-saved-empty">
                   <p className="bench-panel-empty">No books yet.</p>

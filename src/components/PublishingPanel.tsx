@@ -262,7 +262,7 @@ export default function PublishingPanel({ bookId, bookSignals, onToast }: Props)
                   setCoverBriefState((c) => ({ ...c, comps: e.target.value }))
                 }
                 onBlur={() => patchCover({ comps: coverBrief.comps })}
-                placeholder="2–3 covers that sit next to this book — and why."
+                placeholder="2–3 covers that sit next to this book, and why."
                 rows={3}
                 spellCheck={false}
               />

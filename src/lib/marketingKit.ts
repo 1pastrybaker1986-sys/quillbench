@@ -23,7 +23,7 @@ export const LAUNCH_ITEMS: {
     id: "preorder",
     label: "Preorder",
     hint: "Retail or direct preorder page live (or scheduled).",
-    doneLooksLike: "A real URL or a locked date — not a maybe.",
+    doneLooksLike: "A real URL or a locked date, not a maybe.",
   },
   {
     id: "newsletter",

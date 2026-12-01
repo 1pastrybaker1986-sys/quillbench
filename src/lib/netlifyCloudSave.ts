@@ -47,7 +47,7 @@ function assertFlagOn(op: string): CloudSaveOpResult | null {
   if (!isCloudSaveEnabled()) {
     return {
       ok: false,
-      message: `${op}: VITE_CLOUD_SAVE is off — Identity/Blobs must not be called.`,
+      message: `${op}: VITE_CLOUD_SAVE is off, Identity/Blobs must not be called.`,
     };
   }
   return null;

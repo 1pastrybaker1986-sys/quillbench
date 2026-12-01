@@ -1,0 +1,46 @@
+/* From plan #8 r6 SaveFailedWarning styles; fixed at the top so the warning stays in view. */
+.save-failed-warning {
+  background: #7A2E3A;
+  color: #FFFCFA;
+  padding: 0.7rem 1rem;
+  margin: 0;
+  border-radius: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+  box-sizing: border-box;
+}
+.save-failed-warning-text {
+  margin: 0;
+  flex: 1 1 14rem;
+}
+.save-failed-export {
+  flex: 0 0 auto;
+  background: #FFFCFA;
+  color: #7A2E3A;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.45rem 0.85rem;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+}
+.save-failed-export:hover { filter: brightness(0.97); }
+@media (max-width: 720px) {
+  .save-failed-warning {
+    font-size: 0.88rem;
+    padding: 0.7rem 0.75rem;
+  }
+}

@@ -106,7 +106,7 @@ export async function migrateThisDeviceWip(
   if (opts?.isDemo || isLocalOnlyUserId(session.userId)) {
     return {
       status: "not-enabled",
-      message: "Local sessions stay on this device — migrate-this-device skipped.",
+      message: "Local sessions stay on this device, migrate-this-device skipped.",
     };
   }
 

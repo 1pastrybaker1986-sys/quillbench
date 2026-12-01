@@ -72,7 +72,7 @@ function consumeCheckoutReturn(): string | null {
       window.location.replace("/thank-you/?" + q.toString());
       return null;
     } else if (checkout === "cancel") {
-      banner = "Checkout canceled — no charge was made.";
+      banner = "Checkout canceled, no charge was made.";
     }
 
     url.searchParams.delete("checkout");

@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="theme-color" content="#F7F1EA" />
+    <script defer src="/js/qb-count.js"></script>
+      <!-- GA4: the measurement ID (G-ZHL4FN2RPE) is set right in the code below. Loads only on quillbench.app and quillbench.netlify.app, so previews send no hits. -->
+    <script>
+      (function () {
+        var id = "G-ZHL4FN2RPE";
+        if (location.hostname !== "quillbench.app" && location.hostname !== "quillbench.netlify.app") return;
+        if (!/^G-[A-Z0-9]{4,}$/.test(id) || id === "G-XXXXXXXXXX") return;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", id);
+      })();
+    </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap"><style id="qb-style-v1">body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-optical-sizing:auto}a{color:#9B3B3B}.btn{background:#9B3B3B!important;color:#F7F1EA!important}.btn.alt{background:transparent!important;color:#9B3B3B!important;border-color:#9B3B3B!important}.muted,.designed{color:#6b5f56}nav a{color:#1C1917}</style><link rel="icon" type="image/svg+xml" href="/quillbench-mark.svg" />
+    <meta name="description" content="Tell Quillbench how your job went. Rate the work, write a short comment in your own words, and choose whether we may publish it." />
+    <link rel="canonical" href="https://quillbench.app/survey/" />
+    <meta property="og:title" content="Quillbench | Tell us how it went" />
+    <meta property="og:description" content="Rate the work you received and, if you like, share a short comment other authors can read." />
+    <meta property="og:image" content="https://quillbench.app/og-edens-fall-published-1200x630.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eden's Fall front cover, by Sarah Brundige" />
+    <meta property="og:url" content="https://quillbench.app/survey/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quillbench | Tell us how it went" />
+    <meta name="twitter:description" content="Rate the work you received and, if you like, share a short comment other authors can read." />
+    <meta name="twitter:image" content="https://quillbench.app/og-edens-fall-published-1200x630.jpg" />
+    <meta name="twitter:image:alt" content="Eden's Fall front cover, by Sarah Brundige" />
+    <title>Quillbench | Tell us how it went</title>
+
+    <style>
+      html,body{background:#F7F1EA;color:#1C1917;color-scheme:light only;margin:0}
+      body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:34rem;margin:3rem auto;padding:0 1.25rem;line-height:1.6}
+      h1{font-size:1.65rem;font-weight:650;margin:0 0 .75rem}
+      h2{font-size:1.1rem;font-weight:650;margin:1.6rem 0 .4rem}
+      a{color:#b86a62}
+      .eyebrow{letter-spacing:.04em;text-transform:uppercase;font-size:.75rem;color:#6b5f56;margin:0 0 .35rem}
+      .lede,.muted{color:#6b5f56}
+      .foot{margin-top:2rem;font-size:.95rem}
+      label, .check-label{display:block;font-weight:600;margin:1.15rem 0 .35rem}
+      .check-label{font-weight:500;display:flex;gap:.65rem;align-items:flex-start;margin:.85rem 0}
+      .check-label input{margin-top:.35rem;flex:0 0 auto;width:1.15rem;height:1.15rem}
+      input[type=text],input[type=email],select,textarea{width:100%;box-sizing:border-box;font:inherit;padding:.75rem .85rem;border:1px solid #cfc3b6;border-radius:.6rem;background:#fff;color:#1C1917}
+      input:focus,select:focus,textarea:focus{outline:2px solid #c47884;outline-offset:1px;border-color:#c47884}
+      textarea{min-height:8rem;resize:vertical}
+      .btn{display:inline-block;margin-top:.85rem;padding:.85rem 1.3rem;border-radius:.65rem;background:#9B3B3B;color:#F7F1EA;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+      .btn:disabled{opacity:.6;cursor:wait}
+      .note{color:#6b5f56;font-size:.95rem;margin:.35rem 0 0}
+      .ok{background:#eef5ea;border:1px solid #bcd3b0;border-radius:.65rem;padding:1rem 1.1rem;margin-top:1.25rem}
+      .err{color:#9b3b3b;margin-top:.75rem}
+      .hidden{display:none}
+      .sr{position:absolute;left:-10000px;top:auto;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;pointer-events:none}
+      .req{font-weight:500;color:#6b5f56;font-size:.85rem}
+      fieldset{border:0;margin:1.15rem 0 0;padding:0}
+      fieldset.star-set{margin:1.25rem 0 0}
+      legend{font-weight:600;padding:0;margin:0 0 .35rem}
+      .star-row{display:flex;flex-wrap:wrap;gap:.15rem;align-items:center}
+      .star-row input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+      .star-row label{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;cursor:pointer;color:#6b5f56;border-radius:.45rem}
+      .star-row label .star-icon{display:block;font-size:1.5rem;line-height:1}
+      .star-row input[type=radio]:focus-visible + label{outline:2px solid #c47884;outline-offset:2px}
+      .star-hint{margin:.15rem 0 0;font-size:.85rem;color:#6b5f56}
+      .consent{background:#fffaf4;border:1px solid #e6dcd0;border-radius:.75rem;padding:1rem 1.1rem;margin-top:1.6rem}
+      .name-style{margin:.5rem 0 0 1.7rem}
+      .name-style label{font-weight:500;margin:.4rem 0;display:flex;gap:.55rem;align-items:center}
+      [hidden]{display:none!important}
+      @media (prefers-reduced-motion: no-preference){
+        .star-row label{transition:color .12s ease}
+        .ok{animation:qb-fade .2s ease}
+        @keyframes qb-fade{from{opacity:0}to{opacity:1}}
+      }
+      .star-row:has(input[value="1"]:checked) label[data-v="1"]{color:#9B3B3B}
+      .star-row:has(input[value="2"]:checked) label[data-v="1"],
+      .star-row:has(input[value="2"]:checked) label[data-v="2"]{color:#9B3B3B}
+      .star-row:has(input[value="3"]:checked) label[data-v="1"],
+      .star-row:has(input[value="3"]:checked) label[data-v="2"],
+      .star-row:has(input[value="3"]:checked) label[data-v="3"]{color:#9B3B3B}
+      .star-row:has(input[value="4"]:checked) label[data-v="1"],
+      .star-row:has(input[value="4"]:checked) label[data-v="2"],
+      .star-row:has(input[value="4"]:checked) label[data-v="3"],
+      .star-row:has(input[value="4"]:checked) label[data-v="4"]{color:#9B3B3B}
+      .star-row:has(input[value="5"]:checked) label[data-v="1"],
+      .star-row:has(input[value="5"]:checked) label[data-v="2"],
+      .star-row:has(input[value="5"]:checked) label[data-v="3"],
+      .star-row:has(input[value="5"]:checked) label[data-v="4"],
+      .star-row:has(input[value="5"]:checked) label[data-v="5"]{color:#9B3B3B}
+      .star-row:has(label[data-v="1"]:hover) label[data-v="1"]{color:#9B3B3B}
+      .star-row:has(label[data-v="2"]:hover) label[data-v="1"],
+      .star-row:has(label[data-v="2"]:hover) label[data-v="2"]{color:#9B3B3B}
+      .star-row:has(label[data-v="3"]:hover) label[data-v="1"],
+      .star-row:has(label[data-v="3"]:hover) label[data-v="2"],
+      .star-row:has(label[data-v="3"]:hover) label[data-v="3"]{color:#9B3B3B}
+      .star-row:has(label[data-v="4"]:hover) label[data-v="1"],
+      .star-row:has(label[data-v="4"]:hover) label[data-v="2"],
+      .star-row:has(label[data-v="4"]:hover) label[data-v="3"],
+      .star-row:has(label[data-v="4"]:hover) label[data-v="4"]{color:#9B3B3B}
+      .star-row:has(label[data-v="5"]:hover) label[data-v="1"],
+      .star-row:has(label[data-v="5"]:hover) label[data-v="2"],
+      .star-row:has(label[data-v="5"]:hover) label[data-v="3"],
+      .star-row:has(label[data-v="5"]:hover) label[data-v="4"],
+      .star-row:has(label[data-v="5"]:hover) label[data-v="5"]{color:#9B3B3B}
+    </style>
+
+<style id="qb-site-nav-r1">
+.qb-site-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 1.25rem;font-size:.95rem;margin:0 0 1.5rem;padding:0 0 .75rem;border-bottom:1px solid rgba(28,25,23,.12)}
+.qb-site-nav a{color:#1C1917;text-decoration:none}
+.qb-site-nav a:hover{color:#9B3B3B}
+.qb-site-nav .qb-brand{font-weight:650;color:inherit;text-decoration:none}
+.qb-site-nav .qb-links{display:flex;gap:.85rem 1.1rem;align-items:center;flex-wrap:wrap}
+.qb-site-nav a.qb-open-app{display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem;box-sizing:border-box;font-weight:650}
+@media(max-width:520px){.qb-site-nav .qb-links{gap:.55rem .85rem;font-size:.9rem}}
+</style>
+<style id="qb-site-nav-mobile-r1">
+.qb-site-nav .qb-menu-btn{display:none}
+@media(max-width:640px){
+html:has(.qb-site-nav.qb-js){scroll-padding-top:4.5rem}
+.qb-site-nav.qb-js{position:sticky;top:0;z-index:60;background:#F7F1EA;box-shadow:0 0 0 100vmax #F7F1EA;clip-path:inset(0 -100vmax);flex-wrap:wrap;gap:0 1rem;padding:.3rem 0;margin-bottom:1rem}
+.qb-site-nav.qb-js[data-qb-sticky="off"]{position:static;padding:.3rem 1rem}
+.qb-site-nav.qb-js .qb-brand{display:inline-flex;align-items:center;min-height:44px;font-size:1.05rem}
+.qb-site-nav.qb-js .qb-menu-btn{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;min-width:44px;margin:0;padding:0 .85rem;border:1px solid rgba(28,25,23,.3);border-radius:.55rem;background:#fffdfa;color:#1C1917;font:inherit;font-size:.95rem;font-weight:600;line-height:1;cursor:pointer;box-shadow:none}
+.qb-site-nav.qb-js .qb-menu-icon,.qb-site-nav.qb-js .qb-menu-icon::before,.qb-site-nav.qb-js .qb-menu-icon::after{display:block;width:18px;height:2px;border-radius:1px;background:currentColor}
+.qb-site-nav.qb-js .qb-menu-icon{position:relative}
+.qb-site-nav.qb-js .qb-menu-icon::before,.qb-site-nav.qb-js .qb-menu-icon::after{content:"";position:absolute;left:0}
+.qb-site-nav.qb-js .qb-menu-icon::before{top:-6px}
+.qb-site-nav.qb-js .qb-menu-icon::after{top:6px}
+.qb-site-nav.qb-js.qb-open .qb-menu-icon{background:transparent}
+.qb-site-nav.qb-js.qb-open .qb-menu-icon::before{top:0;transform:rotate(45deg)}
+.qb-site-nav.qb-js.qb-open .qb-menu-icon::after{top:0;transform:rotate(-45deg)}
+.qb-site-nav.qb-js .qb-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;margin:.3rem 0 0;font-size:1rem}
+.qb-site-nav.qb-js.qb-open .qb-links{display:flex}
+.qb-site-nav.qb-js .qb-links a{display:flex;align-items:center;min-height:44px;padding:0 .25rem;border-top:1px solid rgba(28,25,23,.1)}
+}
+</style>
+<script type="application/ld+json" data-qb-seo="r1">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://quillbench.app/#organization",
+      "name": "Quillbench",
+      "url": "https://quillbench.app/",
+      "logo": "https://quillbench.app/quillbench-mark.svg",
+      "image": "https://quillbench.app/og-edens-fall-published-1200x630.jpg",
+      "email": "sarah@brundigebusiness.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1401 Lavaca St PMB 41086",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+      },
+      "sameAs": ["https://x.com/SpaceCowgirlTX", "https://www.instagram.com/quillwriterbusiness/"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://quillbench.app/"},
+        {"@type": "ListItem", "position": 2, "name": "Survey", "item": "https://quillbench.app/survey/"}
+      ]
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+<nav class="qb-site-nav" aria-label="Site" data-qb-packages="r1">
+  <a class="qb-brand" href="/">Quillbench</a>
+  <button class="qb-menu-btn" type="button" aria-expanded="false" aria-controls="qb-links" hidden><span class="qb-menu-icon" aria-hidden="true"></span>Menu</button>
+  <span class="qb-links" id="qb-links">
+    <a href="/pricing/">Pricing</a>
+    <a href="/pricing/cover-check/">Cover Check</a>
+    <a href="/tools/cover-brief/">Free tools</a>
+    <a class="qb-open-app" href="/app/#landing-app">Open the writing app</a>
+    <a href="mailto:sarah@brundigebusiness.com">Contact</a>
+  </span>
+</nav>
+<script>
+(function(){var n=document.querySelector(".qb-site-nav"),b=n&&n.querySelector(".qb-menu-btn"),l=n&&n.querySelector(".qb-links");if(!b||!l)return;
+function set(o){n.classList.toggle("qb-open",o);b.setAttribute("aria-expanded",o?"true":"false");}
+b.hidden=false;n.classList.add("qb-js");
+b.addEventListener("click",function(){set(!n.classList.contains("qb-open"));});
+l.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a"))set(false);});
+document.addEventListener("click",function(e){if(n.classList.contains("qb-open")&&!n.contains(e.target))set(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("qb-open")){set(false);b.focus();}});})();
+</script>
+    <p class="eyebrow">Survey</p>
+    <h1>Tell us how your Quillbench job went</h1>
+    <p class="lede">Your honest answers help me do better work, and they help other authors decide if this is a fit. Please rate only the work you actually received.</p>
+    <p class="note">A few sentences is plenty. Please write the comment in your own words. If you say we may publish it, we will show you the exact wording before it goes on the site.</p>
+
+    <noscript><style>.aspect-block[hidden]{display:block!important}#service-other-label[hidden],#service_other[hidden]{display:block!important}</style><p class="note">If the extra rating sections all show, fill in only the one that matches your service.</p></noscript>
+    <form id="qb-survey" name="quillbench-survey" method="POST" action="/survey/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="quillbench-survey" />
+      <input type="hidden" name="source" value="survey-page" />
+      <p class="sr" aria-hidden="true"><label>Leave this empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+      <label for="service">Which service is this about? <span class="req">(required)</span></label>
+      <select id="service" name="service" required>
+        <option value="">Select one</option>
+        <option value="cover-check">Cover Check</option>
+        <option value="cover-design">Cover Design</option>
+        <option value="cover-design-wrap">Cover Design + Print Wrap</option>
+        <option value="brief">Cover Brief Method</option>
+        <option value="bundle">Studio Bundle</option>
+        <option value="other">Something else</option>
+      </select>
+      <label for="service_other" id="service-other-label" hidden>If something else, what was it?</label>
+      <input type="text" id="service_other" name="service_other" hidden autocomplete="off">
+
+      <label for="client_name">Your name <span class="req">(required)</span></label>
+      <input id="client_name" name="client_name" type="text" required autocomplete="name">
+
+      <label for="email">Email <span class="req">(required)</span></label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+      <p class="note">We use this to match your job and to honor a later request to take a comment down.</p>
+
+      <label for="book_title">Book title <span class="req">(optional)</span></label>
+      <input id="book_title" name="book_title" type="text" autocomplete="off">
+
+      <label for="genre">Genre <span class="req">(optional)</span></label>
+      <input id="genre" name="genre" type="text" autocomplete="off">
+
+      <h2>Your ratings</h2>
+    <fieldset class="star-set" data-rating-name="rating_overall">
+      <legend>Overall, how was your experience with this work? <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Overall, how was your experience with this work?" aria-describedby="rating_overall-hint">
+        <input type="radio" id="rating_overall-1" name="rating_overall" value="1" data-v="1" required>
+        <label for="rating_overall-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_overall-2" name="rating_overall" value="2" data-v="2" required>
+        <label for="rating_overall-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_overall-3" name="rating_overall" value="3" data-v="3" required>
+        <label for="rating_overall-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_overall-4" name="rating_overall" value="4" data-v="4" required>
+        <label for="rating_overall-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_overall-5" name="rating_overall" value="5" data-v="5" required>
+        <label for="rating_overall-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_overall-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+
+    <div class="aspect-block" id="aspects-cover-check" hidden data-service-block="cover-check">
+      <h2>About this Cover Check</h2>
+    <fieldset class="star-set" data-rating-name="rating_clarity">
+      <legend>Clarity of the notes <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Clarity of the notes" aria-describedby="rating_clarity-hint">
+        <input type="radio" id="rating_clarity-1" name="rating_clarity" value="1" data-v="1">
+        <label for="rating_clarity-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_clarity-2" name="rating_clarity" value="2" data-v="2">
+        <label for="rating_clarity-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_clarity-3" name="rating_clarity" value="3" data-v="3">
+        <label for="rating_clarity-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_clarity-4" name="rating_clarity" value="4" data-v="4">
+        <label for="rating_clarity-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_clarity-5" name="rating_clarity" value="5" data-v="5">
+        <label for="rating_clarity-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_clarity-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_genre_fit">
+      <legend>How well the advice fit the genre <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How well the advice fit the genre" aria-describedby="rating_genre_fit-hint">
+        <input type="radio" id="rating_genre_fit-1" name="rating_genre_fit" value="1" data-v="1">
+        <label for="rating_genre_fit-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit-2" name="rating_genre_fit" value="2" data-v="2">
+        <label for="rating_genre_fit-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit-3" name="rating_genre_fit" value="3" data-v="3">
+        <label for="rating_genre_fit-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit-4" name="rating_genre_fit" value="4" data-v="4">
+        <label for="rating_genre_fit-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit-5" name="rating_genre_fit" value="5" data-v="5">
+        <label for="rating_genre_fit-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_genre_fit-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_thumbnail">
+      <legend>How useful the notes were for thumbnail or shelf visibility <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How useful the notes were for thumbnail or shelf visibility" aria-describedby="rating_thumbnail-hint">
+        <input type="radio" id="rating_thumbnail-1" name="rating_thumbnail" value="1" data-v="1">
+        <label for="rating_thumbnail-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail-2" name="rating_thumbnail" value="2" data-v="2">
+        <label for="rating_thumbnail-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail-3" name="rating_thumbnail" value="3" data-v="3">
+        <label for="rating_thumbnail-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail-4" name="rating_thumbnail" value="4" data-v="4">
+        <label for="rating_thumbnail-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail-5" name="rating_thumbnail" value="5" data-v="5">
+        <label for="rating_thumbnail-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_thumbnail-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_next_steps">
+      <legend>How clear the next steps were (the first fix and the five-minute fix) <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How clear the next steps were (the first fix and the five-minute fix)" aria-describedby="rating_next_steps-hint">
+        <input type="radio" id="rating_next_steps-1" name="rating_next_steps" value="1" data-v="1">
+        <label for="rating_next_steps-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_next_steps-2" name="rating_next_steps" value="2" data-v="2">
+        <label for="rating_next_steps-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_next_steps-3" name="rating_next_steps" value="3" data-v="3">
+        <label for="rating_next_steps-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_next_steps-4" name="rating_next_steps" value="4" data-v="4">
+        <label for="rating_next_steps-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_next_steps-5" name="rating_next_steps" value="5" data-v="5">
+        <label for="rating_next_steps-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_next_steps-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_communication">
+      <legend>Communication <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Communication" aria-describedby="rating_communication-hint">
+        <input type="radio" id="rating_communication-1" name="rating_communication" value="1" data-v="1">
+        <label for="rating_communication-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication-2" name="rating_communication" value="2" data-v="2">
+        <label for="rating_communication-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication-3" name="rating_communication" value="3" data-v="3">
+        <label for="rating_communication-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication-4" name="rating_communication" value="4" data-v="4">
+        <label for="rating_communication-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication-5" name="rating_communication" value="5" data-v="5">
+        <label for="rating_communication-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_communication-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_turnaround">
+      <legend>Turnaround <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Turnaround" aria-describedby="rating_turnaround-hint">
+        <input type="radio" id="rating_turnaround-1" name="rating_turnaround" value="1" data-v="1">
+        <label for="rating_turnaround-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround-2" name="rating_turnaround" value="2" data-v="2">
+        <label for="rating_turnaround-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround-3" name="rating_turnaround" value="3" data-v="3">
+        <label for="rating_turnaround-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround-4" name="rating_turnaround" value="4" data-v="4">
+        <label for="rating_turnaround-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround-5" name="rating_turnaround" value="5" data-v="5">
+        <label for="rating_turnaround-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_turnaround-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_usefulness">
+      <legend>How useful the Cover Check was <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How useful the Cover Check was" aria-describedby="rating_usefulness-hint">
+        <input type="radio" id="rating_usefulness-1" name="rating_usefulness" value="1" data-v="1">
+        <label for="rating_usefulness-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_usefulness-2" name="rating_usefulness" value="2" data-v="2">
+        <label for="rating_usefulness-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_usefulness-3" name="rating_usefulness" value="3" data-v="3">
+        <label for="rating_usefulness-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_usefulness-4" name="rating_usefulness" value="4" data-v="4">
+        <label for="rating_usefulness-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_usefulness-5" name="rating_usefulness" value="5" data-v="5">
+        <label for="rating_usefulness-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_usefulness-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    </div>
+    <div class="aspect-block" id="aspects-cover-design" hidden data-service-block="cover-design">
+      <h2>About this Cover Design</h2>
+    <fieldset class="star-set" data-rating-name="rating_genre_fit_cover">
+      <legend>How well the finished cover fits the genre <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How well the finished cover fits the genre" aria-describedby="rating_genre_fit_cover-hint">
+        <input type="radio" id="rating_genre_fit_cover-1" name="rating_genre_fit_cover" value="1" data-v="1">
+        <label for="rating_genre_fit_cover-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_cover-2" name="rating_genre_fit_cover" value="2" data-v="2">
+        <label for="rating_genre_fit_cover-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_cover-3" name="rating_genre_fit_cover" value="3" data-v="3">
+        <label for="rating_genre_fit_cover-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_cover-4" name="rating_genre_fit_cover" value="4" data-v="4">
+        <label for="rating_genre_fit_cover-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_cover-5" name="rating_genre_fit_cover" value="5" data-v="5">
+        <label for="rating_genre_fit_cover-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_genre_fit_cover-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_thumbnail_cover">
+      <legend>How readable it is at thumbnail size <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How readable it is at thumbnail size" aria-describedby="rating_thumbnail_cover-hint">
+        <input type="radio" id="rating_thumbnail_cover-1" name="rating_thumbnail_cover" value="1" data-v="1">
+        <label for="rating_thumbnail_cover-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_cover-2" name="rating_thumbnail_cover" value="2" data-v="2">
+        <label for="rating_thumbnail_cover-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_cover-3" name="rating_thumbnail_cover" value="3" data-v="3">
+        <label for="rating_thumbnail_cover-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_cover-4" name="rating_thumbnail_cover" value="4" data-v="4">
+        <label for="rating_thumbnail_cover-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_cover-5" name="rating_thumbnail_cover" value="5" data-v="5">
+        <label for="rating_thumbnail_cover-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_thumbnail_cover-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_communication_cover">
+      <legend>Communication <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Communication" aria-describedby="rating_communication_cover-hint">
+        <input type="radio" id="rating_communication_cover-1" name="rating_communication_cover" value="1" data-v="1">
+        <label for="rating_communication_cover-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_cover-2" name="rating_communication_cover" value="2" data-v="2">
+        <label for="rating_communication_cover-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_cover-3" name="rating_communication_cover" value="3" data-v="3">
+        <label for="rating_communication_cover-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_cover-4" name="rating_communication_cover" value="4" data-v="4">
+        <label for="rating_communication_cover-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_cover-5" name="rating_communication_cover" value="5" data-v="5">
+        <label for="rating_communication_cover-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_communication_cover-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_turnaround_cover">
+      <legend>Turnaround <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Turnaround" aria-describedby="rating_turnaround_cover-hint">
+        <input type="radio" id="rating_turnaround_cover-1" name="rating_turnaround_cover" value="1" data-v="1">
+        <label for="rating_turnaround_cover-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_cover-2" name="rating_turnaround_cover" value="2" data-v="2">
+        <label for="rating_turnaround_cover-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_cover-3" name="rating_turnaround_cover" value="3" data-v="3">
+        <label for="rating_turnaround_cover-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_cover-4" name="rating_turnaround_cover" value="4" data-v="4">
+        <label for="rating_turnaround_cover-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_cover-5" name="rating_turnaround_cover" value="5" data-v="5">
+        <label for="rating_turnaround_cover-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_turnaround_cover-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_revisions">
+      <legend>How well revision rounds addressed your notes <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How well revision rounds addressed your notes" aria-describedby="rating_revisions-hint">
+        <input type="radio" id="rating_revisions-1" name="rating_revisions" value="1" data-v="1">
+        <label for="rating_revisions-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions-2" name="rating_revisions" value="2" data-v="2">
+        <label for="rating_revisions-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions-3" name="rating_revisions" value="3" data-v="3">
+        <label for="rating_revisions-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions-4" name="rating_revisions" value="4" data-v="4">
+        <label for="rating_revisions-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions-5" name="rating_revisions" value="5" data-v="5">
+        <label for="rating_revisions-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_revisions-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_value">
+      <legend>Value <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Value" aria-describedby="rating_value-hint">
+        <input type="radio" id="rating_value-1" name="rating_value" value="1" data-v="1">
+        <label for="rating_value-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_value-2" name="rating_value" value="2" data-v="2">
+        <label for="rating_value-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_value-3" name="rating_value" value="3" data-v="3">
+        <label for="rating_value-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_value-4" name="rating_value" value="4" data-v="4">
+        <label for="rating_value-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_value-5" name="rating_value" value="5" data-v="5">
+        <label for="rating_value-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_value-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    </div>
+    <div class="aspect-block" id="aspects-cover-design-wrap" hidden data-service-block="cover-design-wrap">
+      <h2>About this Cover Design and Print Wrap</h2>
+    <fieldset class="star-set" data-rating-name="rating_genre_fit_cover_w">
+      <legend>How well the finished cover fits the genre <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How well the finished cover fits the genre" aria-describedby="rating_genre_fit_cover_w-hint">
+        <input type="radio" id="rating_genre_fit_cover_w-1" name="rating_genre_fit_cover_w" value="1" data-v="1">
+        <label for="rating_genre_fit_cover_w-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_cover_w-2" name="rating_genre_fit_cover_w" value="2" data-v="2">
+        <label for="rating_genre_fit_cover_w-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_cover_w-3" name="rating_genre_fit_cover_w" value="3" data-v="3">
+        <label for="rating_genre_fit_cover_w-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_cover_w-4" name="rating_genre_fit_cover_w" value="4" data-v="4">
+        <label for="rating_genre_fit_cover_w-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_cover_w-5" name="rating_genre_fit_cover_w" value="5" data-v="5">
+        <label for="rating_genre_fit_cover_w-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_genre_fit_cover_w-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_thumbnail_cover_w">
+      <legend>How readable it is at thumbnail size <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How readable it is at thumbnail size" aria-describedby="rating_thumbnail_cover_w-hint">
+        <input type="radio" id="rating_thumbnail_cover_w-1" name="rating_thumbnail_cover_w" value="1" data-v="1">
+        <label for="rating_thumbnail_cover_w-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_cover_w-2" name="rating_thumbnail_cover_w" value="2" data-v="2">
+        <label for="rating_thumbnail_cover_w-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_cover_w-3" name="rating_thumbnail_cover_w" value="3" data-v="3">
+        <label for="rating_thumbnail_cover_w-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_cover_w-4" name="rating_thumbnail_cover_w" value="4" data-v="4">
+        <label for="rating_thumbnail_cover_w-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_cover_w-5" name="rating_thumbnail_cover_w" value="5" data-v="5">
+        <label for="rating_thumbnail_cover_w-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_thumbnail_cover_w-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_communication_wrap">
+      <legend>Communication <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Communication" aria-describedby="rating_communication_wrap-hint">
+        <input type="radio" id="rating_communication_wrap-1" name="rating_communication_wrap" value="1" data-v="1">
+        <label for="rating_communication_wrap-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_wrap-2" name="rating_communication_wrap" value="2" data-v="2">
+        <label for="rating_communication_wrap-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_wrap-3" name="rating_communication_wrap" value="3" data-v="3">
+        <label for="rating_communication_wrap-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_wrap-4" name="rating_communication_wrap" value="4" data-v="4">
+        <label for="rating_communication_wrap-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_wrap-5" name="rating_communication_wrap" value="5" data-v="5">
+        <label for="rating_communication_wrap-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_communication_wrap-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_turnaround_wrap">
+      <legend>Turnaround <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Turnaround" aria-describedby="rating_turnaround_wrap-hint">
+        <input type="radio" id="rating_turnaround_wrap-1" name="rating_turnaround_wrap" value="1" data-v="1">
+        <label for="rating_turnaround_wrap-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_wrap-2" name="rating_turnaround_wrap" value="2" data-v="2">
+        <label for="rating_turnaround_wrap-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_wrap-3" name="rating_turnaround_wrap" value="3" data-v="3">
+        <label for="rating_turnaround_wrap-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_wrap-4" name="rating_turnaround_wrap" value="4" data-v="4">
+        <label for="rating_turnaround_wrap-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_wrap-5" name="rating_turnaround_wrap" value="5" data-v="5">
+        <label for="rating_turnaround_wrap-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_turnaround_wrap-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_revisions_wrap">
+      <legend>How well revision rounds addressed your notes <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How well revision rounds addressed your notes" aria-describedby="rating_revisions_wrap-hint">
+        <input type="radio" id="rating_revisions_wrap-1" name="rating_revisions_wrap" value="1" data-v="1">
+        <label for="rating_revisions_wrap-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions_wrap-2" name="rating_revisions_wrap" value="2" data-v="2">
+        <label for="rating_revisions_wrap-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions_wrap-3" name="rating_revisions_wrap" value="3" data-v="3">
+        <label for="rating_revisions_wrap-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions_wrap-4" name="rating_revisions_wrap" value="4" data-v="4">
+        <label for="rating_revisions_wrap-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions_wrap-5" name="rating_revisions_wrap" value="5" data-v="5">
+        <label for="rating_revisions_wrap-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_revisions_wrap-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_spine">
+      <legend>Spine and back cover <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Spine and back cover" aria-describedby="rating_spine-hint">
+        <input type="radio" id="rating_spine-1" name="rating_spine" value="1" data-v="1">
+        <label for="rating_spine-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_spine-2" name="rating_spine" value="2" data-v="2">
+        <label for="rating_spine-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_spine-3" name="rating_spine" value="3" data-v="3">
+        <label for="rating_spine-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_spine-4" name="rating_spine" value="4" data-v="4">
+        <label for="rating_spine-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_spine-5" name="rating_spine" value="5" data-v="5">
+        <label for="rating_spine-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_spine-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_print_files">
+      <legend>How ready the print files were to upload <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How ready the print files were to upload" aria-describedby="rating_print_files-hint">
+        <input type="radio" id="rating_print_files-1" name="rating_print_files" value="1" data-v="1">
+        <label for="rating_print_files-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_print_files-2" name="rating_print_files" value="2" data-v="2">
+        <label for="rating_print_files-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_print_files-3" name="rating_print_files" value="3" data-v="3">
+        <label for="rating_print_files-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_print_files-4" name="rating_print_files" value="4" data-v="4">
+        <label for="rating_print_files-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_print_files-5" name="rating_print_files" value="5" data-v="5">
+        <label for="rating_print_files-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_print_files-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_value_wrap">
+      <legend>Value <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Value" aria-describedby="rating_value_wrap-hint">
+        <input type="radio" id="rating_value_wrap-1" name="rating_value_wrap" value="1" data-v="1">
+        <label for="rating_value_wrap-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_value_wrap-2" name="rating_value_wrap" value="2" data-v="2">
+        <label for="rating_value_wrap-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_value_wrap-3" name="rating_value_wrap" value="3" data-v="3">
+        <label for="rating_value_wrap-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_value_wrap-4" name="rating_value_wrap" value="4" data-v="4">
+        <label for="rating_value_wrap-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_value_wrap-5" name="rating_value_wrap" value="5" data-v="5">
+        <label for="rating_value_wrap-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_value_wrap-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    </div>
+    <div class="aspect-block" id="aspects-brief" hidden data-service-block="brief">
+      <h2>About this Cover Brief Method</h2>
+    <fieldset class="star-set" data-rating-name="rating_brief_clarity">
+      <legend>Clarity of the method <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Clarity of the method" aria-describedby="rating_brief_clarity-hint">
+        <input type="radio" id="rating_brief_clarity-1" name="rating_brief_clarity" value="1" data-v="1">
+        <label for="rating_brief_clarity-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_clarity-2" name="rating_brief_clarity" value="2" data-v="2">
+        <label for="rating_brief_clarity-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_clarity-3" name="rating_brief_clarity" value="3" data-v="3">
+        <label for="rating_brief_clarity-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_clarity-4" name="rating_brief_clarity" value="4" data-v="4">
+        <label for="rating_brief_clarity-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_clarity-5" name="rating_brief_clarity" value="5" data-v="5">
+        <label for="rating_brief_clarity-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_brief_clarity-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_brief_useful">
+      <legend>How useful it was for deciding what the cover has to say <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How useful it was for deciding what the cover has to say" aria-describedby="rating_brief_useful-hint">
+        <input type="radio" id="rating_brief_useful-1" name="rating_brief_useful" value="1" data-v="1">
+        <label for="rating_brief_useful-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_useful-2" name="rating_brief_useful" value="2" data-v="2">
+        <label for="rating_brief_useful-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_useful-3" name="rating_brief_useful" value="3" data-v="3">
+        <label for="rating_brief_useful-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_useful-4" name="rating_brief_useful" value="4" data-v="4">
+        <label for="rating_brief_useful-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_useful-5" name="rating_brief_useful" value="5" data-v="5">
+        <label for="rating_brief_useful-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_brief_useful-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_brief_value">
+      <legend>Value <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Value" aria-describedby="rating_brief_value-hint">
+        <input type="radio" id="rating_brief_value-1" name="rating_brief_value" value="1" data-v="1">
+        <label for="rating_brief_value-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_value-2" name="rating_brief_value" value="2" data-v="2">
+        <label for="rating_brief_value-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_value-3" name="rating_brief_value" value="3" data-v="3">
+        <label for="rating_brief_value-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_value-4" name="rating_brief_value" value="4" data-v="4">
+        <label for="rating_brief_value-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_brief_value-5" name="rating_brief_value" value="5" data-v="5">
+        <label for="rating_brief_value-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_brief_value-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    </div>
+    <div class="aspect-block" id="aspects-bundle" hidden data-service-block="bundle">
+      <h2>About this Studio Bundle</h2>
+    <fieldset class="star-set" data-rating-name="rating_genre_fit_bundle">
+      <legend>How well the finished cover fits the genre <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How well the finished cover fits the genre" aria-describedby="rating_genre_fit_bundle-hint">
+        <input type="radio" id="rating_genre_fit_bundle-1" name="rating_genre_fit_bundle" value="1" data-v="1">
+        <label for="rating_genre_fit_bundle-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_bundle-2" name="rating_genre_fit_bundle" value="2" data-v="2">
+        <label for="rating_genre_fit_bundle-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_bundle-3" name="rating_genre_fit_bundle" value="3" data-v="3">
+        <label for="rating_genre_fit_bundle-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_bundle-4" name="rating_genre_fit_bundle" value="4" data-v="4">
+        <label for="rating_genre_fit_bundle-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_genre_fit_bundle-5" name="rating_genre_fit_bundle" value="5" data-v="5">
+        <label for="rating_genre_fit_bundle-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_genre_fit_bundle-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_thumbnail_bundle">
+      <legend>How readable it is at thumbnail size <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How readable it is at thumbnail size" aria-describedby="rating_thumbnail_bundle-hint">
+        <input type="radio" id="rating_thumbnail_bundle-1" name="rating_thumbnail_bundle" value="1" data-v="1">
+        <label for="rating_thumbnail_bundle-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_bundle-2" name="rating_thumbnail_bundle" value="2" data-v="2">
+        <label for="rating_thumbnail_bundle-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_bundle-3" name="rating_thumbnail_bundle" value="3" data-v="3">
+        <label for="rating_thumbnail_bundle-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_bundle-4" name="rating_thumbnail_bundle" value="4" data-v="4">
+        <label for="rating_thumbnail_bundle-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_thumbnail_bundle-5" name="rating_thumbnail_bundle" value="5" data-v="5">
+        <label for="rating_thumbnail_bundle-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_thumbnail_bundle-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_communication_bundle">
+      <legend>Communication <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Communication" aria-describedby="rating_communication_bundle-hint">
+        <input type="radio" id="rating_communication_bundle-1" name="rating_communication_bundle" value="1" data-v="1">
+        <label for="rating_communication_bundle-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_bundle-2" name="rating_communication_bundle" value="2" data-v="2">
+        <label for="rating_communication_bundle-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_bundle-3" name="rating_communication_bundle" value="3" data-v="3">
+        <label for="rating_communication_bundle-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_bundle-4" name="rating_communication_bundle" value="4" data-v="4">
+        <label for="rating_communication_bundle-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_communication_bundle-5" name="rating_communication_bundle" value="5" data-v="5">
+        <label for="rating_communication_bundle-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_communication_bundle-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_turnaround_bundle">
+      <legend>Turnaround <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Turnaround" aria-describedby="rating_turnaround_bundle-hint">
+        <input type="radio" id="rating_turnaround_bundle-1" name="rating_turnaround_bundle" value="1" data-v="1">
+        <label for="rating_turnaround_bundle-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_bundle-2" name="rating_turnaround_bundle" value="2" data-v="2">
+        <label for="rating_turnaround_bundle-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_bundle-3" name="rating_turnaround_bundle" value="3" data-v="3">
+        <label for="rating_turnaround_bundle-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_bundle-4" name="rating_turnaround_bundle" value="4" data-v="4">
+        <label for="rating_turnaround_bundle-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_turnaround_bundle-5" name="rating_turnaround_bundle" value="5" data-v="5">
+        <label for="rating_turnaround_bundle-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_turnaround_bundle-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_revisions_bundle">
+      <legend>How well revision rounds addressed your notes <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How well revision rounds addressed your notes" aria-describedby="rating_revisions_bundle-hint">
+        <input type="radio" id="rating_revisions_bundle-1" name="rating_revisions_bundle" value="1" data-v="1">
+        <label for="rating_revisions_bundle-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions_bundle-2" name="rating_revisions_bundle" value="2" data-v="2">
+        <label for="rating_revisions_bundle-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions_bundle-3" name="rating_revisions_bundle" value="3" data-v="3">
+        <label for="rating_revisions_bundle-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions_bundle-4" name="rating_revisions_bundle" value="4" data-v="4">
+        <label for="rating_revisions_bundle-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_revisions_bundle-5" name="rating_revisions_bundle" value="5" data-v="5">
+        <label for="rating_revisions_bundle-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_revisions_bundle-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_spine_bundle">
+      <legend>Spine and back cover <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Spine and back cover" aria-describedby="rating_spine_bundle-hint">
+        <input type="radio" id="rating_spine_bundle-1" name="rating_spine_bundle" value="1" data-v="1">
+        <label for="rating_spine_bundle-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_spine_bundle-2" name="rating_spine_bundle" value="2" data-v="2">
+        <label for="rating_spine_bundle-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_spine_bundle-3" name="rating_spine_bundle" value="3" data-v="3">
+        <label for="rating_spine_bundle-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_spine_bundle-4" name="rating_spine_bundle" value="4" data-v="4">
+        <label for="rating_spine_bundle-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_spine_bundle-5" name="rating_spine_bundle" value="5" data-v="5">
+        <label for="rating_spine_bundle-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_spine_bundle-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_print_files_bundle">
+      <legend>How ready the print files were to upload <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="How ready the print files were to upload" aria-describedby="rating_print_files_bundle-hint">
+        <input type="radio" id="rating_print_files_bundle-1" name="rating_print_files_bundle" value="1" data-v="1">
+        <label for="rating_print_files_bundle-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_print_files_bundle-2" name="rating_print_files_bundle" value="2" data-v="2">
+        <label for="rating_print_files_bundle-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_print_files_bundle-3" name="rating_print_files_bundle" value="3" data-v="3">
+        <label for="rating_print_files_bundle-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_print_files_bundle-4" name="rating_print_files_bundle" value="4" data-v="4">
+        <label for="rating_print_files_bundle-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_print_files_bundle-5" name="rating_print_files_bundle" value="5" data-v="5">
+        <label for="rating_print_files_bundle-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_print_files_bundle-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_proofread">
+      <legend>Proofread <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Proofread" aria-describedby="rating_proofread-hint">
+        <input type="radio" id="rating_proofread-1" name="rating_proofread" value="1" data-v="1">
+        <label for="rating_proofread-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_proofread-2" name="rating_proofread" value="2" data-v="2">
+        <label for="rating_proofread-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_proofread-3" name="rating_proofread" value="3" data-v="3">
+        <label for="rating_proofread-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_proofread-4" name="rating_proofread" value="4" data-v="4">
+        <label for="rating_proofread-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_proofread-5" name="rating_proofread" value="5" data-v="5">
+        <label for="rating_proofread-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_proofread-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_blurb">
+      <legend>Blurb polish <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Blurb polish" aria-describedby="rating_blurb-hint">
+        <input type="radio" id="rating_blurb-1" name="rating_blurb" value="1" data-v="1">
+        <label for="rating_blurb-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_blurb-2" name="rating_blurb" value="2" data-v="2">
+        <label for="rating_blurb-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_blurb-3" name="rating_blurb" value="3" data-v="3">
+        <label for="rating_blurb-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_blurb-4" name="rating_blurb" value="4" data-v="4">
+        <label for="rating_blurb-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_blurb-5" name="rating_blurb" value="5" data-v="5">
+        <label for="rating_blurb-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_blurb-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    <fieldset class="star-set" data-rating-name="rating_bundle_value">
+      <legend>Value of the bundle as a whole <span class="req">(required)</span></legend>
+      <div class="star-row" role="radiogroup" aria-label="Value of the bundle as a whole" aria-describedby="rating_bundle_value-hint">
+        <input type="radio" id="rating_bundle_value-1" name="rating_bundle_value" value="1" data-v="1">
+        <label for="rating_bundle_value-1" data-v="1"><span class="sr">1, poor</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_bundle_value-2" name="rating_bundle_value" value="2" data-v="2">
+        <label for="rating_bundle_value-2" data-v="2"><span class="sr">2, fair</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_bundle_value-3" name="rating_bundle_value" value="3" data-v="3">
+        <label for="rating_bundle_value-3" data-v="3"><span class="sr">3, good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_bundle_value-4" name="rating_bundle_value" value="4" data-v="4">
+        <label for="rating_bundle_value-4" data-v="4"><span class="sr">4, very good</span><span class="star-icon" aria-hidden="true">★</span></label>
+        <input type="radio" id="rating_bundle_value-5" name="rating_bundle_value" value="5" data-v="5">
+        <label for="rating_bundle_value-5" data-v="5"><span class="sr">5, excellent</span><span class="star-icon" aria-hidden="true">★</span></label>
+      </div>
+      <p class="star-hint" id="rating_bundle_value-hint">Poor · Fair · Good · Very good · Excellent</p>
+    </fieldset>
+    </div>
+
+      <label for="comment">In your own words, what should another author know?</label>
+      <textarea id="comment" name="comment" maxlength="2000"></textarea>
+      <p class="note" id="comment-note">Optional, unless you ask us to publish it. A few sentences is plenty.</p>
+
+      <label for="improve">Is there anything we should do better next time? <span class="req">(optional, private unless you say otherwise)</span></label>
+      <textarea id="improve" name="improve" maxlength="2000"></textarea>
+
+      <label for="recommend">Would you work with Quillbench again, or recommend us to another author? <span class="req">(optional)</span></label>
+      <select id="recommend" name="recommend">
+        <option value="">Select one</option>
+        <option value="yes">Yes</option>
+        <option value="not_sure">Not sure</option>
+        <option value="no">No</option>
+      </select>
+      <p class="note">This stays between us until enough clients have answered to show a fair count.</p>
+
+      <div class="consent">
+        <h2>Permission to publish</h2>
+        <p>You can send this survey without anything appearing on the site. Publication is off unless you tick the box.</p>
+
+        <label class="check-label" for="honest">
+          <input type="checkbox" id="honest" name="honest" value="yes" required>
+          <span>This is my honest opinion of work I received from Quillbench. <span class="req">(required)</span></span>
+        </label>
+
+        <label class="check-label" for="publish_ok">
+          <input type="checkbox" id="publish_ok" name="publish_ok" value="yes">
+          <span>You may publish my ratings and comments on quillbench.app</span>
+        </label>
+
+        <div id="publish-fields" hidden>
+          <p><strong>If we publish this, how should we name you?</strong></p>
+          <div class="name-style">
+            <label><input type="radio" name="name_style" value="full"> Full name</label>
+            <label><input type="radio" name="name_style" value="first_last_initial"> First name and last initial (for example, Jordan K.)</label>
+            <label><input type="radio" name="name_style" value="initials"> Initials only</label>
+          </div>
+          <label class="check-label" for="publish_title"><input type="checkbox" id="publish_title" name="publish_title" value="yes"><span>You may publish my book title</span></label>
+          <label class="check-label" for="publish_cover"><input type="checkbox" id="publish_cover" name="publish_cover" value="yes"><span>You may show my cover image next to the comments, if I have the right to let you show it</span></label>
+          <label class="check-label" for="publish_ads"><input type="checkbox" id="publish_ads" name="publish_ads" value="yes"><span>You may use the same comments in emails or ads (this is separate from the site)</span></label>
+          <label class="check-label" for="publish_improve"><input type="checkbox" id="publish_improve" name="publish_improve" value="yes"><span>You may also quote my note about what to do better</span></label>
+        </div>
+
+        <label class="check-label" for="complimentary">
+          <input type="checkbox" id="complimentary" name="complimentary" value="yes">
+          <span>I received this work free or at a discount, or I was offered a benefit in connection with leaving a review</span>
+        </label>
+        <div id="complimentary-ack-wrap" hidden>
+          <label class="check-label" for="complimentary_ack">
+            <input type="checkbox" id="complimentary_ack" name="complimentary_ack" value="yes">
+            <span>I understand that if this is published, it will say I received a complimentary or discounted service. <span class="req">(required if we may publish it)</span></span>
+          </label>
+        </div>
+        <p class="note">You can change your name style or ask us to take a comment down later. Email <a href="mailto:sarah@brundigebusiness.com">sarah@brundigebusiness.com</a>.</p>
+      </div>
+
+      <button class="btn" id="survey-btn" type="submit">Send my answers</button>
+      <p class="err hidden" id="survey-err" role="alert"></p>
+    </form>
+
+    <div class="ok hidden" id="survey-ok" role="status">
+      <strong>Thank you. I have your answers.</strong>
+      <p style="margin:.4rem 0 0">If you said we may publish your comments, we will show you the exact wording before anything goes on the site.</p>
+    </div>
+
+    <p class="foot"><a href="/">Quillbench home</a> · <a href="/survey/">Survey</a> · <a href="/testimonials/">Testimonials</a> · <a href="/pricing/cover/">Cover Design $99</a> · <a href="/pricing/cover-check/">Cover Check $29</a> · <a href="/support/">Support</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a></p>
+    <p class="qb-addr" style="margin-top:.75rem;font-size:.85rem;color:#6b5f56">Brundige Business, 1401 Lavaca St PMB 41086, Austin, TX 78701</p>
+    <script src="/js/qb-survey.js" defer></script>
+  </body>
+</html>

@@ -49,7 +49,7 @@ export function scorePublishReadiness(input: ReadinessInput): ReadinessResult {
   if (kdpPaperback) score += 10;
   if (kdpEbook) score += 10;
 
-  let nextTip = "Ready to publish — walk the checklist one more time.";
+  let nextTip = "Ready to publish, walk the checklist one more time.";
   if (!manuscript) nextTip = "Add manuscript text in Formatting.";
   else if (!matter) nextTip = "Fill author name and copyright year in Matter.";
   else if (!cover) nextTip = "Attach a cover image in Formatting.";

@@ -1,43 +1,36 @@
-# More specific first. Existing static files win when force is unset.
-/robots.txt           /robots.txt           200
-/sitemap.xml          /sitemap.xml          200
-/og-image.png         /og-image.png         200
-/waitlist.html        /waitlist.html        200
-/waitlist             /waitlist/index.html  200
-/waitlist/            /waitlist/index.html  200
-/tools/cover-brief    /tools/cover-brief/index.html  200
-/tools/cover-brief/   /tools/cover-brief/index.html  200
-/tools/shelf-test     /tools/shelf-test/index.html  200
-/tools/shelf-test/    /tools/shelf-test/index.html  200
-/pricing/cover-check  /pricing/cover-check/index.html  200
-/pricing/cover-check/ /pricing/cover-check/index.html  200
-/pricing/bundle       /pricing/bundle/index.html  200
-/pricing/bundle/      /pricing/bundle/index.html  200
-/refund               /refund/index.html    200
-/refund/              /refund/index.html    200
-/support              /support/index.html   200
-/support/             /support/index.html   200
-/thank-you            /thank-you/index.html  200
-/thank-you/           /thank-you/index.html  200
-/pricing              /pricing/index.html   200
-/pricing/             /pricing/index.html   200
-/cover-check          /pricing/cover-check/  301
-/cover-check/         /pricing/cover-check/  301
-/refunds              /refund/              301
-/refunds/             /refund/              301
-/case-study           /case-study/down-is-where-you-land/  301
-/case-study/          /case-study/down-is-where-you-land/  301
-/privacy              /?page=privacy        302
-/privacy/             /?page=privacy        302
-# No /* catch-all: the app lives at / (routes are ?page=, ?checkout=, ?buy= query strings),
-# so unknown paths fall through to Netlify's default and get public/404.html with status 404.
-/quiz                 /quiz/index.html  200
-/quiz/                /quiz/index.html  200
-/portfolio            /portfolio/index.html  200
-/portfolio/           /portfolio/index.html  200
-/pricing/cover-check/sample  /pricing/cover-check/sample/index.html  200
-/pricing/cover-check/sample/ /pricing/cover-check/sample/index.html  200
-/pricing/cover-check/margin-notes-sample  /pricing/cover-check/margin-notes-sample/index.html  200
-/pricing/cover-check/margin-notes-sample/ /pricing/cover-check/margin-notes-sample/index.html  200
-/thank-you/cover-check  /thank-you/cover-check/index.html  200
-/thank-you/cover-check/ /thank-you/cover-check/index.html  200
+# gsc-redirect-r1 (preview only, not a go-live):
+# Host-scoped 301 for Google Search Console Change of Address ("301-redirect from homepage").
+# Matches only the exact default domain quillbench.netlify.app. Branch and preview hosts
+# (*.netlify.app that are not exactly that host) skip this rule and still serve the page.
+# quillbench.app is not matched, so there is no redirect loop.
+# Force flag (!) makes the redirect win over existing static files (index.html would otherwise shadow the homepage).
+# force_ssl is already on, so a separate http:// rule is not required
+# (https://docs.netlify.com/manage/routing/redirects/redirect-options/#domain-level-redirects).
+# Existing path rules below still apply on preview hosts and on quillbench.app.
+https://quillbench.netlify.app/*  https://quillbench.app/:splat  301!
+
+# cover-merge (preview of the live candidate, not a go-live):
+# Old withdrawn-cover URLs 301 to the published Kindle-crop cover. Source files renamed (not deleted); keep these aliases so old links still land on the published cover.
+# Force flag (!) makes the redirect win over the existing static file.
+# /og-image.png and /og-home.jpg are not redirected.
+/samples/edens-fall-front-v7g-800.jpg  /samples/edens-fall-front-published-800.jpg  301!
+/samples/edens-fall-front-v7g-480.webp  /samples/edens-fall-front-published-480.webp  301!
+
+/app/ page=privacy /app/index.html 200!
+/app /app/ 301
+/app/* /app/index.html 200
+/privacy/ /app/?page=privacy 302
+/privacy /app/?page=privacy 302
+/pricing/cover-design/ /pricing/cover/ 301
+/pricing/cover-design /pricing/cover/ 301
+/about/ /#about 301
+/about /#about 301
+/refunds /refund/ 301
+/refunds/ /refund/ 301
+
+# plan #11: /order-status/ is now the real status page (the 302 to /support/ from 6af95bae is removed).
+
+# survey-r1: trailing-slash aliases for the new survey and testimonials pages.
+/survey /survey/ 301
+/testimonials /testimonials/ 301
+/survey/quick /survey/quick/ 301

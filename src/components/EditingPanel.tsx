@@ -202,7 +202,7 @@ export default function EditingPanel({ bookId, onSeePackages, onToast }: Props) 
       <header className="editing-head">
         <h2>Editing</h2>
         <p className="editing-lede">
-          Four passes in sequence — developmental through proof — with a status and note at each
+          Four passes in sequence, developmental through proof, with a status and note at each
           gate.
         </p>
       </header>
@@ -231,7 +231,7 @@ export default function EditingPanel({ bookId, onSeePackages, onToast }: Props) 
                 value={priorityNotes.focusFirst}
                 onChange={(e) => onPriorityChange({ focusFirst: e.target.value })}
                 onBlur={onPriorityBlur}
-                placeholder="What the editor should attack first — plot, pacing, a character who doesn't earn it…"
+                placeholder="What the editor should attack first, plot, pacing, a character who doesn't earn it…"
                 rows={3}
                 spellCheck={false}
               />
@@ -242,7 +242,7 @@ export default function EditingPanel({ bookId, onSeePackages, onToast }: Props) 
                 value={priorityNotes.openQuestions}
                 onChange={(e) => onPriorityChange({ openQuestions: e.target.value })}
                 onBlur={onPriorityBlur}
-                placeholder="Decisions you still need — ending, POV, what can be cut…"
+                placeholder="Decisions you still need, ending, POV, what can be cut…"
                 rows={3}
                 spellCheck={false}
               />
@@ -253,7 +253,7 @@ export default function EditingPanel({ bookId, onSeePackages, onToast }: Props) 
                 value={priorityNotes.nonNegotiables}
                 onChange={(e) => onPriorityChange({ nonNegotiables: e.target.value })}
                 onBlur={onPriorityBlur}
-                placeholder="Voice, relationships, or scenes that must stay — protect these."
+                placeholder="Voice, relationships, or scenes that must stay, protect these."
                 rows={3}
                 spellCheck={false}
               />

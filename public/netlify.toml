@@ -1,0 +1,14 @@
+# Fix #4: registers the daily retention purge. Redirects stay in _redirects.
+# plan #4 r3: sharp is a native module used only by studio-upload. Scope the
+# bundler setting to that function so hit, visits-stats and
+# cloud-save-library stay packed exactly as on prod.
+[functions."studio-intake-purge"]
+  schedule = "@daily"
+
+# plan #11 r11 (live 6afb00bb): order-record retention (delivered +90 days, never delivered +1 year).
+[functions."order-status-purge"]
+  schedule = "@daily"
+
+[functions."studio-upload"]
+  node_bundler = "esbuild"
+  external_node_modules = ["sharp"]

@@ -31,9 +31,9 @@ type Props = {
 
 function exportFailToast(kind: string, err: unknown): string {
   if (err instanceof Error && err.message.trim()) {
-    return `${kind} failed — ${err.message}`;
+    return `${kind} failed, ${err.message}`;
   }
-  return `${kind} failed — check the manuscript and try again`;
+  return `${kind} failed, check the manuscript and try again`;
 }
 
 type MatterDraft = {
@@ -112,11 +112,11 @@ function GrammarPanel({
       <header className="grammar-head">
         <h2>Grammar</h2>
         <p className="grammar-lede">
-          Fiction-aware review for typed and scanned pages. Notes to glance at — not a rewrite.
+          Fiction-aware review for typed and scanned pages. Notes to glance at, not a rewrite.
         </p>
         <p className="grammar-voice">
           Dialect, fragments, and character speech are allowed. OCR / typewriter tidy sits in its
-          own group. Scan pages or type in Write — that text feeds this view.
+          own group. Scan pages or type in Write, that text feeds this view.
         </p>
         <div className="grammar-toolbar">
           <button
@@ -139,7 +139,7 @@ function GrammarPanel({
         <div className="grammar-empty">
           <p>No manuscript on this book yet.</p>
           <p>
-            Paste, drop, or Scan pages in Write — that text feeds this view.
+            Paste, drop, or Scan pages in Write, that text feeds this view.
           </p>
         </div>
       ) : issues.length === 0 ? (
@@ -332,12 +332,12 @@ export default function Workspace({ session, bookId, initialModule, autoScan, on
       try {
         const next = updateBook(bookId, {
           coverSrc: dataUrl,
-          coverPackNote: "Attached cover — your file.",
+          coverPackNote: "Attached cover, your file.",
         });
         if (next) setBook(next);
         setToast("Cover attached");
       } catch {
-        setToast("Could not save cover — file may be too large");
+        setToast("Could not save cover, file may be too large");
       }
     };
     reader.readAsDataURL(file);
@@ -376,7 +376,7 @@ export default function Workspace({ session, bookId, initialModule, autoScan, on
     const name = file.name.toLowerCase();
     if (file.type === "application/pdf" || name.endsWith(".pdf")) {
       setToast(
-        "PDF isn’t in this version — photograph or export pages as PNG, JPEG, or WebP.",
+        "PDF isn’t in this version, photograph or export pages as PNG, JPEG, or WebP.",
       );
       return;
     }
@@ -416,7 +416,7 @@ export default function Workspace({ session, bookId, initialModule, autoScan, on
       );
       setToast(
         hasPdf
-          ? "PDF isn’t in this version — photograph or export pages as PNG, JPEG, or WebP."
+          ? "PDF isn’t in this version, photograph or export pages as PNG, JPEG, or WebP."
           : "Use PNG, JPEG, or WebP photos of pages",
       );
       return;
@@ -429,7 +429,7 @@ export default function Workspace({ session, bookId, initialModule, autoScan, on
         detectPage,
       });
       if (!result.text) {
-        setToast("No text found — try a clearer photo");
+        setToast("No text found, try a clearer photo");
         return;
       }
       const next =
@@ -441,7 +441,7 @@ export default function Workspace({ session, bookId, initialModule, autoScan, on
       const verb = mode === "replace" ? "Replaced with" : "Added";
       setToast(`${verb} ${n} page${n === 1 ? "" : "s"}`);
     } catch {
-      setToast("Could not read those pages — try again");
+      setToast("Could not read those pages, try again");
     } finally {
       setScanning(false);
       setScanStatus(null);
@@ -703,7 +703,7 @@ export default function Workspace({ session, bookId, initialModule, autoScan, on
           <aside className="rail">
             <div className="rail-block">
               <h3>Manuscript</h3>
-              <p className="rail-note">Same text as Write — edit here or open Write for a larger surface.</p>
+              <p className="rail-note">Same text as Write, edit here or open Write for a larger surface.</p>
               <div
                 className={`drop-slot${dragging ? " over" : ""}`}
                 onDragEnter={(e) => {
@@ -896,7 +896,7 @@ export default function Workspace({ session, bookId, initialModule, autoScan, on
                 <div className="cover-slot has-cover">
                   <img src={book.coverSrc} alt="" />
                   <div>
-                    <p>{book.coverPackNote || "Attached cover — your file."}</p>
+                    <p>{book.coverPackNote || "Attached cover, your file."}</p>
                     <div className="cover-actions">
                       <button
                         className="linkish"
@@ -957,7 +957,7 @@ export default function Workspace({ session, bookId, initialModule, autoScan, on
               <div className="export-locker">
                 <h4>Export locker</h4>
                 {(book.exports ?? []).length === 0 ? (
-                  <p className="locker-empty">No exports yet — download a PDF or EPUB to log it here.</p>
+                  <p className="locker-empty">No exports yet, download a PDF or EPUB to log it here.</p>
                 ) : (
                   <ul className="locker-list">
                     {(book.exports ?? []).map((ex) => (

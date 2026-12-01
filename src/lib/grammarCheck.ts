@@ -126,7 +126,7 @@ function findRepeatedWords(text: string, out: GrammarIssue[]) {
           group: "rhythm",
           title: "Repeated word",
           note: soft
-            ? "The same word twice in a row — often the right beat. Glance if you want."
+            ? "The same word twice in a row, often the right beat. Glance if you want."
             : "The same word twice in a row. Sometimes that’s the beat; sometimes a scan or a slip.",
           snippet: snippetAround(text, prev.start, end),
           start: prev.start,
@@ -152,7 +152,7 @@ function findOddWhitespace(text: string, out: GrammarIssue[]) {
       group: typewriterTwin ? "tidy" : "ocr",
       title: typewriterTwin ? "Two spaces" : "Odd whitespace",
       note: typewriterTwin
-        ? "Two spaces after a stop — a typewriter habit. Fine to keep, or tidy for a modern line."
+        ? "Two spaces after a stop, a typewriter habit. Fine to keep, or tidy for a modern line."
         : "Extra space or a tab landed here. Scans often leave these.",
       snippet: snippetAround(text, start, start + raw.length),
       start,
@@ -171,7 +171,7 @@ function findMissingSpace(text: string, out: GrammarIssue[]) {
       severity: "warn",
       group: "ocr",
       title: "Missing space",
-      note: "Punctuation running into the next word. Worth a glance — OCR does this a lot.",
+      note: "Punctuation running into the next word. Worth a glance, OCR does this a lot.",
       snippet: snippetAround(text, start, start + m[0].length),
       start,
       match: m[0],
@@ -193,7 +193,7 @@ function findLongSentences(text: string, out: GrammarIssue[]) {
       severity: "info",
       group: "rhythm",
       title: "Long sentence",
-      note: `This sentence is ${n} words. Not wrong — a pacing note if you want a breath.`,
+      note: `This sentence is ${n} words. Not wrong, a pacing note if you want a breath.`,
       snippet: snippetAround(text, start, Math.min(end, start + 90)),
       start,
       match: trimmed.slice(0, 48),
@@ -280,7 +280,7 @@ function findSpacedLetters(text: string, out: GrammarIssue[]) {
       severity: "warn",
       group: "ocr",
       title: "Spaced letters",
-      note: `Letters look spaced out (“${letters}”). Common after a typed-page scan — tighten if it’s one word.`,
+      note: `Letters look spaced out (“${letters}”). Common after a typed-page scan, tighten if it’s one word.`,
       snippet: snippetAround(text, start, start + raw.length),
       start,
       match: raw,
@@ -306,7 +306,7 @@ function findOcrSlips(text: string, out: GrammarIssue[]) {
       severity: "info",
       group: "ocr",
       title: "Possible OCR slip",
-      note: "A zero landed inside a word — often an O that scanned wrong. Glance if the word looks off.",
+      note: "A zero landed inside a word, often an O that scanned wrong. Glance if the word looks off.",
       snippet: snippetAround(text, start, start + m[0].length),
       start,
       match: m[0],
@@ -328,8 +328,8 @@ function findDashEllipsis(text: string, out: GrammarIssue[]) {
       group: "tidy",
       title: isEllipsis ? "Typewriter ellipsis" : "Typewriter dash",
       note: isEllipsis
-        ? "Three dots in a row — fine in typed pages. Optional tidy to a single ellipsis glyph."
-        : "Double hyphen — a typewriter em dash. Fine to keep, or swap for an em dash when you polish.",
+        ? "Three dots in a row, fine in typed pages. Optional tidy to a single ellipsis glyph."
+        : "Double hyphen, a typewriter em dash. Fine to keep, or swap for an em dash when you polish.",
       snippet: snippetAround(text, start, start + raw.length),
       start,
       match: raw,

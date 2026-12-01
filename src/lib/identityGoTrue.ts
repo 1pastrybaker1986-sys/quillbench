@@ -49,7 +49,7 @@ export function identityApiUrl(): string {
 
 function assertFlagOn(op: string): void {
   if (!isCloudSaveEnabled()) {
-    throw new Error(`${op}: VITE_CLOUD_SAVE is off — Identity must not be called.`);
+    throw new Error(`${op}: VITE_CLOUD_SAVE is off, Identity must not be called.`);
   }
 }
 

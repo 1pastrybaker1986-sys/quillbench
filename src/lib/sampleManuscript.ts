@@ -7,7 +7,7 @@ The orchard held its breath. Leaves turned their pale undersides to a sky that h
 
 She stood in the kitchen with a manuscript that was not yet a book and a kettle that had already forgotten why it had been lit. The work, she knew, was not the sentences. The work was everything after.
 
-Trim, theme, a spread that would one day be ink on paper. For now the pages were only a shape — a promise of 5.5 by 8.5, or six by nine, waiting for type that knew how to sit.
+Trim, theme, a spread that would one day be ink on paper. For now the pages were only a shape, a promise of 5.5 by 8.5, or six by nine, waiting for type that knew how to sit.
 
 Outside, the first crow found the fence post. Inside, she turned a leaf and began again.
 

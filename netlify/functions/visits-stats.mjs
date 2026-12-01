@@ -1,5 +1,10 @@
-// Private dashboard: /stats?key=VISITS_STATS_KEY  (add &format=json for raw numbers)
-import { getStore } from "@netlify/blobs";
+// Private dashboard: /.netlify/functions/visits-stats?key=VISITS_STATS_KEY
+// (add &format=json for raw numbers). There is no /stats rewrite; do not add one.
+// The /stats URL 404s on purpose. The dashboard stays key-gated at the function path.
+// Handler style matches checkout-status so the function can run as a v1 lambda.
+// Preview deploys read and write quillbench-visits-preview only, never the prod store.
+import { connectLambda, getStore } from "@netlify/blobs";
+import { isProduction, storeName } from "./lib/hit-verify.mjs";
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -10,15 +15,42 @@ const TOOL_LABEL = {
   tool_email: "Cover Brief email signup",
 };
 
-const utmTag = (r) => (r.utm?.s ? `${r.utm.s}${r.utm.c ? " / " + r.utm.c : ""}` : "(none)");
+// Show source, medium, campaign, and content when present.
+// New hits store s/m/c/n (campaign in c, content in n). Older hits only have
+// s and c (c was content or campaign). Both shapes display correctly.
+const utmParts = (r) => [r.utm?.s, r.utm?.m, r.utm?.c, r.utm?.n].filter(Boolean);
+const utmTag = (r) => (utmParts(r).length ? utmParts(r).join(" / ") : "(none)");
 
-export default async (req) => {
-  const url = new URL(req.url);
+function header(event, name) {
+  const headers = event.headers || {};
+  const want = name.toLowerCase();
+  for (const [k, v] of Object.entries(headers)) {
+    if (k.toLowerCase() === want) return Array.isArray(v) ? v[0] : v;
+  }
+  return "";
+}
+
+function query(event) {
+  return event.queryStringParameters || {};
+}
+
+export async function handler(event) {
+  const q = query(event);
   const key = process.env.VISITS_STATS_KEY;
-  if (!key || url.searchParams.get("key") !== key) return new Response("Not found", { status: 404 });
-  const days = Math.min(90, Math.max(1, parseInt(url.searchParams.get("days") || "30", 10)));
-  const store = getStore("quillbench-visits");
-  const { blobs } = await store.list({ prefix: "hits/" });
+  const isProd = isProduction(event);
+  const previewOpen = !isProd && q.preview === "1";
+  if (!previewOpen && (!key || q.key !== key)) {
+    return { statusCode: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }, body: "Not found" };
+  }
+  const days = Math.min(90, Math.max(1, parseInt(q.days || "30", 10)));
+  // connectLambda wires the Lambda-compat event's blobs context into getStore.
+  // No personal access token (same pattern as cloud-save-library).
+  connectLambda(event);
+  const store = getStore(storeName(event));
+  const blobs = [];
+  for await (const page of store.list({ prefix: "hits/", paginate: true })) {
+    blobs.push(...(page.blobs || []));
+  }
   const cutoff = Date.now() - days * 86400000;
   const recs = [];
   await Promise.all(
@@ -26,7 +58,7 @@ export default async (req) => {
       .filter((b) => parseInt(b.key.split("/")[2], 10) >= cutoff)
       .map(async (b) => { const r = await store.get(b.key, { type: "json" }); if (r) recs.push(r); }),
   );
-  const real = url.searchParams.get("include_test") === "1" ? recs : recs.filter((r) => !r.test);
+  const real = q.include_test === "1" ? recs : recs.filter((r) => !r.test);
   const tally = (arr, f) => arr.reduce((m, r) => { const k = f(r); if (k) m[k] = (m[k] || 0) + 1; return m; }, {});
   const views = real.filter((r) => r.e === "view");
   const toolHits = real.filter((r) => r.e.startsWith("tool_"));
@@ -43,6 +75,7 @@ export default async (req) => {
   }
   const out = {
     days,
+    store: storeName(event),
     totals: {
       views: views.length,
       visitors: new Set(views.map((r) => `${new Date(r.t).toISOString().slice(0, 10)}|${r.v}`)).size,
@@ -53,9 +86,9 @@ export default async (req) => {
     checkout_clicks_by_offer: tally(real.filter((r) => r.e === "checkout_click"), (r) => {
       const path = (r.p || "").replace(/\/+$/, "");
       if (path === "/pricing/cover") return "Cover Design $99 (/pricing/cover)";
-      if (path === "/pricing/bundle") return "Studio Bundle $449 (/pricing/bundle)";
-      if (path === "/waitlist" || path === "/waitlist.html") return "Studio Bundle $449 (/waitlist)";
-      if (path === "/app/studio-bundle") return "Studio Bundle $449 (in-app)";
+      if (path === "/pricing/bundle") return "Studio Bundle $499 (/pricing/bundle)";
+      if (path === "/waitlist" || path === "/waitlist.html") return "Studio Bundle $499 (/waitlist)";
+      if (path === "/app/studio-bundle") return "Studio Bundle $499 (in-app)";
       if (path === "/app/cover-design") return "Cover Design $99 (in-app)";
       return `other (${path || "/"})`;
     }),
@@ -69,9 +102,14 @@ export default async (req) => {
     ),
     pages: tally(views, (r) => r.p),
     referrers: tally(views, (r) => r.ref || "(direct / none)"),
-    utm: tally(views, (r) => (r.utm?.s ? `${r.utm.s}${r.utm.c ? " / " + r.utm.c : ""}` : "")),
+    utm: tally(views, (r) => utmParts(r).join(" / ")),
   };
-  if (url.searchParams.get("format") === "json") return Response.json(out, { headers: { "cache-control": "no-store" } });
+  const headersJson = { "Content-Type": "application/json", "Cache-Control": "no-store" };
+  if (q.preview === "1" && !isProd) {
+    out.listed = blobs.length;
+    out.loaded = recs.length;
+  }
+  if (q.format === "json") return { statusCode: 200, headers: headersJson, body: JSON.stringify(out) };
   const table = (title, obj) => `<h2>${esc(title)}</h2><table>${Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join("") || "<tr><td>None yet</td><td></td></tr>"}</table>`;
   const dayRows = Object.entries(out.by_day).map(([d, x]) => `<tr><td>${d}</td><td>${x.views}</td><td>${x.visitors}</td><td>${x.checkout_clicks}</td></tr>`).join("") || "<tr><td colspan=4>None yet</td></tr>";
   const html = `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Quillbench visits</title>
@@ -81,5 +119,5 @@ export default async (req) => {
 <h2>By day</h2><table><tr><th>Day</th><th>Views</th><th>Visitors</th><th>Checkout clicks</th></tr>${dayRows}</table>
 ${table("Checkout clicks by offer", out.checkout_clicks_by_offer)}${table("Cover Brief tool", out.tool_events)}${table("Cover Brief tool by campaign (utm)", out.tool_events_by_utm)}${table("Pages", out.pages)}${table("Where visitors came from", out.referrers)}${table("Campaign tags (utm)", out.utm)}
 <p style="color:#6b6460;font-size:13px">No cookies. Visitors are counted per day from a one-way hash, and IP addresses are never stored. Bots and test hits are left out (${out.totals.test_hits_excluded} test hits excluded).</p>`;
-  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
-};
+  return { statusCode: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }, body: html };
+}
