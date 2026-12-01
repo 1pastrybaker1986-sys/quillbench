@@ -1,9 +1,12 @@
 {
-  "redirects": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
     {
-      "source": "/:path*",
-      "destination": "https://quillbench.app/:path*",
-      "permanent": true
+      "src": "/(.*)",
+      "status": 301,
+      "headers": {
+        "Location": "https://quillbench.app/$1"
+      }
     }
   ]
 }
