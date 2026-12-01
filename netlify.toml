@@ -66,6 +66,30 @@
   force = false
 
 [[redirects]]
+  from = "/tools/shelf-test"
+  to = "/tools/shelf-test/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/tools/shelf-test/"
+  to = "/tools/shelf-test/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/pricing/cover-check"
+  to = "/pricing/cover-check/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/pricing/cover-check/"
+  to = "/pricing/cover-check/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
   from = "/pricing/cover"
   to = "/pricing/cover/index.html"
   status = 200

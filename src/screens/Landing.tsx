@@ -218,8 +218,11 @@ export default function Landing({ onSignedIn, onScanStart, onOpenPrivacy, onOpen
               >
                 {coverLabel}
               </button>
+              <a className="hs-btn hs-btn-quiet" href="/tools/shelf-test/">
+                Free Shelf Test
+              </a>
               <a className="hs-btn hs-btn-quiet" href="/tools/cover-brief/">
-                Start with a free Cover Brief
+                Free Cover Brief
               </a>
             </div>
             {note("cover-design")}
@@ -413,7 +416,8 @@ export default function Landing({ onSignedIn, onScanStart, onOpenPrivacy, onOpen
               </button>
             </div>
             <p className="hs-muted hs-small">
-              Planning a cover? The free <a href="/tools/cover-brief/">Cover Brief tool</a> turns
+              Already have a cover? Try the free <a href="/tools/shelf-test/">Shelf Test</a>, or
+              the free <a href="/tools/cover-brief/">Cover Brief tool</a> — it turns
               your ideas into a brief and works out your spine width and cover sizes.
             </p>
           </div>

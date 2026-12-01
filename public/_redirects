@@ -7,6 +7,10 @@
 /waitlist/            /waitlist/index.html  200
 /tools/cover-brief    /tools/cover-brief/index.html  200
 /tools/cover-brief/   /tools/cover-brief/index.html  200
+/tools/shelf-test     /tools/shelf-test/index.html  200
+/tools/shelf-test/    /tools/shelf-test/index.html  200
+/pricing/cover-check  /pricing/cover-check/index.html  200
+/pricing/cover-check/ /pricing/cover-check/index.html  200
 /pricing/bundle       /pricing/bundle/index.html  200
 /pricing/bundle/      /pricing/bundle/index.html  200
 /refund               /refund/index.html    200
