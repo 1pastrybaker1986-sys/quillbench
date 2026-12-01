@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="theme-color" content="#F7F1EA" />
+    <title>Free Book Cover Shelf Test | Quillbench</title>
+    <meta
+      name="description"
+      content="Drop your book cover onto a crowded genre shelf. See if it stands out at thumbnail size, then get a written Cover Check from Quillbench for $29. Free, no signup — your image stays on your device."
+    />
+    <meta property="og:title" content="Free Book Cover Shelf Test | Quillbench" />
+    <meta
+      property="og:description"
+      content="See if your cover gets picked up on a crowded shelf. Free thumbnail standout read, then Cover Check $29."
+    />
+    <meta property="og:image" content="https://quillbench.netlify.app/og-image.png" />
+    <meta property="og:url" content="https://quillbench.netlify.app/tools/shelf-test/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Book Cover Shelf Test | Quillbench" />
+    <meta
+      name="twitter:description"
+      content="See if your cover gets picked up on a crowded shelf. Free thumbnail standout read, then Cover Check $29."
+    />
+    <meta name="twitter:image" content="https://quillbench.netlify.app/og-image.png" />
+    <link rel="canonical" href="https://quillbench.netlify.app/tools/shelf-test/" />
+    <style>
+      html,body{background:#F7F1EA;color:#1C1917;color-scheme:light only;margin:0}
+      body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:40rem;margin:2.5rem auto;padding:0 1.25rem 3rem;line-height:1.55}
+      h1{font-size:1.7rem;font-weight:650;margin:0 0 .4rem}
+      h2{font-size:1.15rem;margin:0 0 .4rem}
+      .eyebrow{letter-spacing:.04em;text-transform:uppercase;font-size:.75rem;color:#6b5f56;margin:0 0 .35rem}
+      .lede{margin:0 0 1.4rem;color:#6b5f56}
+      label{display:block;font-weight:600;font-size:.92rem;margin:.9rem 0 .25rem}
+      .hint{font-weight:400;color:#6b5f56;font-size:.82rem;margin:.3rem 0 0}
+      .optional{font-weight:400;color:#6b5f56}
+      input[type=text],select{width:100%;box-sizing:border-box;padding:.6rem .7rem;border:1px solid #d9cdc2;border-radius:.5rem;background:#fffdfa;font:inherit;color:inherit}
+      .btn{display:inline-block;margin-top:.5rem;padding:.8rem 1.2rem;border-radius:.65rem;background:#1C1917;color:#F7F1EA;text-decoration:none;font-weight:600;border:1.5px solid #1C1917;cursor:pointer;font-size:1rem}
+      .btn.ghost{background:transparent;color:#1C1917}
+      .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+      a{color:#9b5a53}
+      .top-note{float:right;font-size:.82rem;color:#6b5f56;margin-top:.15rem}
+      .drop{position:relative;border:1.5px dashed #cbb8a8;border-radius:.85rem;background:#fffdfa;padding:1.1rem 1.15rem;margin-top:1rem;transition:border-color .15s,background .15s}
+      .drop-over,.drop-filled{border-color:#c47a72;background:#fff8f2}
+      .drop-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+      .drop-empty,.drop-filled-inner{position:relative;z-index:1;pointer-events:none}
+      .drop .btn-row{pointer-events:auto}
+      .drop-title{margin:0;font-weight:650;font-size:1.1rem}
+      .drop-sub{margin:.3rem 0 0;color:#6b5f56;font-size:.9rem}
+      .drop-preview{display:flex;gap:1rem;align-items:center}
+      .drop-preview img{width:4.2rem;height:6.3rem;object-fit:cover;border-radius:.3rem;box-shadow:0 8px 18px rgba(40,28,20,.15)}
+      .shelf{margin:1.4rem 0;padding:1.25rem .5rem .75rem;border-radius:1rem;background:linear-gradient(180deg,#2a211c,#3a2e28);overflow:hidden;box-shadow:0 14px 32px rgba(40,28,20,.16)}
+      .shelf-lit{background:linear-gradient(180deg,rgba(196,122,114,.18),transparent 45%),linear-gradient(180deg,#2a211c,#3a2e28)}
+      .shelf-row{display:flex;align-items:flex-end;justify-content:center;gap:.4rem;min-height:10.5rem;padding:0 .4rem .3rem}
+      .book{position:relative;width:clamp(3.2rem,11vw,4.8rem);height:clamp(4.8rem,16.5vw,7.2rem);border-radius:.15rem .3rem .2rem .12rem;box-shadow:inset -6px 0 10px rgba(0,0,0,.18),0 8px 16px rgba(0,0,0,.28);flex:0 0 auto;animation:book-in .65s cubic-bezier(.2,.8,.2,1) both}
+      .book-comp{overflow:hidden}
+      .book-inner{height:100%;padding:.5rem .3rem .4rem;display:flex;flex-direction:column;justify-content:space-between}
+      .book-title{margin:0;font-size:clamp(.4rem,1.4vw,.55rem);font-weight:700;line-height:1.15}
+      .book-author{margin:0;font-size:clamp(.3rem,1vw,.4rem);opacity:.85;border-top:1px solid color-mix(in srgb,var(--accent) 55%,transparent);padding-top:.2rem}
+      .book-shine{position:absolute;inset:0 auto 0 0;width:28%;background:linear-gradient(90deg,rgba(255,255,255,.12),transparent);pointer-events:none}
+      .book-yours{background:#f3e8dc;outline:2px solid rgba(247,241,234,.55);outline-offset:2px;z-index:2}
+      .book-has{animation:yours-drop .7s cubic-bezier(.2,.85,.25,1) both}
+      .book-photo{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+      .book-ph{height:100%;display:grid;place-content:center;text-align:center;gap:.1rem;padding:.35rem;color:#6b5f56;font-size:.65rem;font-weight:600}
+      .book-ph-hint{font-weight:400;font-size:.55rem}
+      .book-tag{position:absolute;left:50%;bottom:-.1rem;transform:translate(-50%,100%);font-size:.6rem;letter-spacing:.04em;text-transform:uppercase;color:#f7f1ea;background:#c47a72;padding:.12rem .35rem;border-radius:999px;white-space:nowrap}
+      .shelf-board{height:.5rem;margin:.8rem .3rem 0;border-radius:.12rem;background:linear-gradient(180deg,#8a6a52,#5c4436);box-shadow:0 6px 12px rgba(0,0,0,.35)}
+      .shelf-caption{margin:.75rem 0 0;text-align:center;color:rgba(247,241,234,.72);font-size:.78rem}
+      .card,.report,.cta{background:#fffdfa;border:1px solid #e3d8cd;border-radius:.85rem;padding:1.1rem 1.2rem}
+      .card p,.cta p{margin:.35rem 0 0;color:#6b5f56}
+      .card-error{border-color:#e2b4b0;background:#fff7f5}
+      .report{display:grid;gap:1rem}
+      .score-block{text-align:center;padding:.25rem 0}
+      .score-number{margin:.1rem 0;font-size:3.2rem;font-weight:700;letter-spacing:-.04em;line-height:1;color:#9b5a53}
+      .score-label{margin:0;font-weight:650}
+      .score-note{margin:.3rem 0 0;color:#6b5f56;font-size:.85rem}
+      .findings{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+      .finding{border-left:3px solid #e3d8cd;padding:.3rem 0 .3rem .8rem}
+      .finding-good{border-color:#2f5d3a}
+      .finding-watch{border-color:#8a5a20}
+      .finding-risk{border-color:#8b2e2e}
+      .finding-title{margin:0;font-weight:650}
+      .finding-detail{margin:.15rem 0 0;color:#6b5f56;font-size:.92rem}
+      .cta{background:#efe5da}
+      .cta-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+      .small{font-size:.8rem;color:#6b5f56;margin-top:2rem}
+      @keyframes book-in{from{opacity:0;transform:translateY(16px) rotate(-2deg)}to{opacity:1;transform:none}}
+      @keyframes yours-drop{0%{opacity:0;transform:translateY(-22px) scale(1.08)}70%{opacity:1;transform:translateY(2px) scale(1.02)}100%{opacity:1;transform:none}}
+      @media (max-width:520px){.top-note{float:none;display:block;margin-bottom:.5rem}.cta-row,.btn-row{flex-direction:column}.cta-row .btn,.btn-row .btn{width:100%;text-align:center;box-sizing:border-box}}
+      @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    </style>
+    <script defer src="/js/qb-count.js"></script>
+  </head>
+  <body>
+    <p class="top-note">Free tool · stays on your device</p>
+    <p class="eyebrow">Shelf Test</p>
+    <h1>Will your cover get picked up?</h1>
+    <p class="lede">
+      Drop your cover onto a crowded genre shelf. See how it reads at the size shoppers actually
+      scan — then decide if you want a written Cover Check.
+    </p>
+
+    <label for="genre">Genre shelf</label>
+    <select id="genre">
+      <option value="thriller">Thriller / suspense</option>
+      <option value="romance">Romance</option>
+      <option value="cozy">Cozy mystery</option>
+      <option value="fantasy" selected>Fantasy / romantasy</option>
+      <option value="scifi">Science fiction</option>
+      <option value="literary">Literary / book club</option>
+    </select>
+    <p class="hint" id="genre-hint">Atmospheric, symbolic, title that still reads small.</p>
+
+    <label for="book-title">Book title <span class="optional">(optional)</span></label>
+    <input id="book-title" type="text" maxlength="120" placeholder="So we can label your spot on the shelf" />
+
+    <div class="drop" id="drop">
+      <input
+        class="drop-input"
+        id="cover-file"
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        aria-label="Upload your book cover"
+      />
+      <div id="drop-empty" class="drop-empty">
+        <p class="drop-title">Drop your cover here</p>
+        <p class="drop-sub">PNG, JPEG, or WebP · under 8 MB · never uploaded</p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-choose">Choose image</button>
+          <button type="button" class="btn ghost" id="btn-sample">Try Eden&rsquo;s Fall sample</button>
+        </div>
+      </div>
+      <div id="drop-filled" class="drop-filled-inner" hidden>
+        <div class="drop-preview">
+          <img id="drop-thumb" src="" alt="" />
+          <div class="btn-row">
+            <button type="button" class="btn ghost" id="btn-replace">Replace cover</button>
+            <button type="button" class="btn ghost" id="btn-clear">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shelf" id="shelf" aria-label="Bookstore shelf preview">
+      <div class="shelf-row" id="shelf-row"></div>
+      <div class="shelf-board" aria-hidden="true"></div>
+      <p class="shelf-caption">Thumbnail size · same glance a shopper gets in search results</p>
+    </div>
+
+    <div id="results" aria-live="polite"></div>
+
+    <p class="small">
+      Comp covers on the shelf are stylized stand-ins for genre look-and-feel, not real client work.
+      Shelf Test is a browser heuristic, not a sales forecast.
+    </p>
+    <p class="small">
+      <a href="/">Quillbench home</a> ·
+      <a href="/tools/cover-brief/">Free Cover Brief</a> ·
+      <a id="to-check" href="/pricing/cover-check/">Cover Check $29</a> ·
+      <a id="to-design" href="/pricing/cover/">Cover Design $99</a> ·
+      <a href="/pricing/bundle/">Studio Bundle</a> ·
+      <a href="/refund/">Refunds</a> ·
+      <a href="/support/">Support</a> ·
+      <a href="/faq/">FAQ</a> ·
+      <a href="/privacy/">Privacy</a>
+    </p>
+    <p class="qb-addr" style="margin-top:.75rem;font-size:.85rem;color:#6b5f56">
+      Brundige Business, 1401 Lavaca St PMB 41086, Austin, TX 78701
+    </p>
+
+    <script defer src="/js/shelf-test.js"></script>
+  </body>
+</html>
