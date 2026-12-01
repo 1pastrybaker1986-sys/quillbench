@@ -1,0 +1,69 @@
+---
+description: Sarah Brundige's standing guardrails for every Quillbench edit. Hard stops on deploy, copy, routes, social cards, and Stripe.
+alwaysApply: true
+---
+
+# Sarah Brundige standing guardrails
+
+These rules apply to every edit in this repo. They are hard stops. Do not weaken them to make a check pass.
+
+`scripts/preflight-check.mjs` (`npm run test:preflight`, after `npm run build`) is the executable form of the route, copy, social-card, and Stripe rules below. It reads the built `dist/` output and the source files. It must not call the Stripe API, deploy, or rewrite site copy on its own.
+
+## Deploy and merge
+
+- Never merge to `main` or deploy live without explicit owner approval via Rook.
+- Do not deploy to Netlify or Vercel from an agent session. Live production stays on the approved deploy.
+- Never touch live Stripe products, prices, or checkout links without explicit owner approval.
+
+## Copy
+
+- Never use em dashes (`—` or `&mdash;`) anywhere in user-facing copy, titles, meta descriptions, or UI strings. Use a comma, a colon, parentheses, or a period instead.
+- Never use AI wording (`made with AI`, `AI tools`, `artificial intelligence`, `AI-generated`) anywhere in public copy, crawler text, or OG/Twitter alt text.
+- Never mention the old pen name (Arteleus Solarian), the `v7g` cover, Bastrop, or veteran status anywhere on the site.
+
+## Routes and functions that must keep working
+
+Do not break or drop these live routes:
+
+- `/`
+- `/pricing/`
+- `/pricing/cover/`
+- `/pricing/cover-check/`
+- `/pricing/bundle/`
+- `/tools/cover-brief/`
+- `/tools/cover-file-check/`
+- `/survey/`
+- `/app`
+- `/privacy/`
+- `/terms/`
+- `/faq/`
+- `/support/`
+- `/refund/`
+- `/waitlist/`
+- `/case-study/down-is-where-you-land/`
+
+Do not break or drop these Netlify functions:
+
+- `create-checkout-session`
+- `checkout-status`
+- `cloud-save-library`
+- `order-lookup`
+
+A route counts as present when the built site has an HTML file for it, or `netlify.toml` / `public/_redirects` sends it to one. A function counts as present when `netlify/functions/<name>` exports a handler.
+
+## Social cards
+
+- Every page ships `og:title`, `og:description`, `og:image`, `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`, and `twitter:image:alt`, each with non-empty content.
+- `og:image` and `twitter:image` point at a real file in the build.
+- That file is a PNG, or a baseline JPEG (SOF0, marker `0xFFC0`). Progressive JPEGs (SOF2, marker `0xFFC2`) fail to render on X for iOS and are not allowed.
+
+## Stripe
+
+- Public checkout buttons stay wired to `/.netlify/functions/create-checkout-session` with a package id that function allows, or to a well-formed `https://buy.stripe.com/<id>` Payment Link.
+- `src/lib/billing.ts` keeps the same function URL as its Checkout Session endpoint.
+- Do not hardcode Stripe secret keys. Price ids stay in Netlify environment variables.
+- Do not create, edit, or archive live Stripe products or prices from an agent session.
+
+## Before a pull request
+
+Run `npm run build` and then `npm run test:preflight`. Do not merge while preflight fails. Fix the violation the task asked for, or report it, instead of deleting the check.
