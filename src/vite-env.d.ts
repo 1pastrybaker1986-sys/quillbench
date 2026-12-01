@@ -4,7 +4,7 @@ interface ImportMetaEnv {
   readonly VITE_BILLING_MODE?: string;
   /** off (default) | on — Netlify Identity + Blobs Cloud Save (dev Soft-FAIL). */
   readonly VITE_CLOUD_SAVE?: string;
-  /** Absolute GoTrue URL, e.g. https://site.netlify.app/.netlify/identity */
+  /** Absolute GoTrue URL for non-browser digs only. Browser always uses same-origin. */
   readonly VITE_NETLIFY_IDENTITY_URL?: string;
   /** Override Blobs Function path (default /.netlify/functions/cloud-save-library) */
   readonly VITE_CLOUD_SAVE_FUNCTION_URL?: string;

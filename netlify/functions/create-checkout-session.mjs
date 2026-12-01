@@ -11,8 +11,9 @@ const ALLOWED_PACKAGES = new Set([
   "studio-bundle",
 ]);
 
-const PROD_ORIGIN = "https://quillbench.netlify.app";
-const ALLOWED_HOST = /^(quillbench\.netlify\.app|[a-z0-9-]+--quillbench\.netlify\.app)$/;
+const PROD_ORIGIN = "https://quillbench.app";
+const ALLOWED_HOST =
+  /^(?:www\.)?quillbench\.app$|^quillbench\.netlify\.app$|^[a-z0-9-]+--quillbench\.netlify\.app$/;
 
 /** Origin of the deploy that served this request (prod or a Netlify preview); anything else falls back to prod. */
 function siteOrigin(event) {

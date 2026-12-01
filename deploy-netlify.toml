@@ -5,6 +5,13 @@
 [build.environment]
   NODE_VERSION = "24"
 
+# Default subdomain → canonical custom domain (Identity/Functions under /.netlify/ are unaffected).
+[[redirects]]
+  from = "https://quillbench.netlify.app/*"
+  to = "https://quillbench.app/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/robots.txt"
   to = "/robots.txt"

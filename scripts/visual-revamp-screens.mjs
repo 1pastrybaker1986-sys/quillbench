@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import { mkdir } from "fs/promises";
 
 const phase = process.argv[2] || "before";
-const BASE = process.argv[3] || "https://quillbench.netlify.app/";
+const BASE = process.argv[3] || "https://quillbench.app/";
 const OUT = `/workspace/books/screens-visual-revamp/${phase}`;
 const SESSION_KEY = "quillbench.session.v1";
 
