@@ -117,6 +117,7 @@
         <strong>Want this brief turned into a finished cover?</strong>
         <p style="margin:.4rem 0 .2rem">Quillbench Cover Design builds from this brief: one cover concept with an ebook front cover, 2400x2400 audiobook cover, and a 3D book mockup. Print wrap (spine and back cover) is not included: add it with the $59 <a href="/pricing/cover/#print-wrap">Print Wrap add-on</a>, or get it in the <a href="/pricing/bundle/">Studio Bundle</a>. Cover Design is one-time $99.</p>
         <a class="btn" id="toCover" href="/pricing/cover/">See Cover Design $99</a>
+        <p style="margin:.75rem 0 0">Already have a cover? Start with a written critique: <a id="toCheck" href="/pricing/cover-check/">Cover Check, $29</a>.</p>
       </div>
     </div>
 
@@ -137,10 +138,15 @@
         var count = function (e) { try { window.__qbCount && window.__qbCount(e); } catch (x) {} };
         var PER = { white: 0.002252, cream: 0.0025, color: 0.002347 };
         var f = document.getElementById("f"), out = document.getElementById("out"), res = document.getElementById("result");
-        // Carry the visitor's original utm tags to the Cover page so the channel gets credit.
+        // Carry the visitor's original utm tags to paid pages so the channel gets credit.
         var toCover = document.getElementById("toCover");
-        if (location.search) toCover.href = "/pricing/cover/" + location.search;
-        toCover.addEventListener("click", function () { count("tool_to_cover"); });
+        var toCheck = document.getElementById("toCheck");
+        if (location.search) {
+          if (toCover) toCover.href = "/pricing/cover/" + location.search;
+          if (toCheck) toCheck.href = "/pricing/cover-check/" + location.search;
+        }
+        if (toCover) toCover.addEventListener("click", function () { count("tool_to_cover"); });
+        if (toCheck) toCheck.addEventListener("click", function () { count("tool_to_cover_check"); });
         var v = function (n) { return (f.elements[n].value || "").trim(); };
         var r3 = function (x) { return (Math.round(x * 1000) / 1000).toFixed(3); };
         f.addEventListener("submit", function (ev) {

@@ -6,7 +6,7 @@
  */
 import Stripe from "stripe";
 
-const PKGS = new Set(["cover-design", "studio-bundle"]);
+const PKGS = new Set(["cover-check", "cover-design", "studio-bundle"]);
 
 function json(statusCode, body) {
   return {

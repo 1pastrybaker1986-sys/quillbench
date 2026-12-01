@@ -237,31 +237,27 @@ export default function Landing({ onSignedIn, onScanStart, onOpenPrivacy, onOpen
         <section className="hs-hero" aria-labelledby="landing-headline">
           <div className="hs-hero-copy">
             <p className="hs-eyebrow">Book covers and launch kits for indie authors</p>
-            <h1 id="landing-headline">Your book cover, designed for&nbsp;you.</h1>
+            <h1 id="landing-headline">Know what to fix on your cover.</h1>
             <p className="hs-lede">
-              Send a short brief and Sarah designs your cover. You get an ebook front cover, a
-              2400x2400 audiobook cover, and a 3D book mockup, with 2 rounds of changes included.
+              Start free with Shelf Test or Try your cover. When you want written notes from
+              Sarah, Cover Check is $29 — what works, what&rsquo;s holding it back, and what to
+              fix first.
             </p>
             <div className="hs-cta-row">
-              <button
-                className="hs-btn hs-btn-primary"
-                type="button"
-                disabled={busyPkg !== null}
-                onClick={() => void buy("cover-design")}
-              >
-                {coverLabel}
-              </button>
+              <a className="hs-btn hs-btn-primary" href="/pricing/cover-check/">
+                Get Cover Check, $29
+              </a>
               <a className="hs-btn hs-btn-quiet" href="/tools/shelf-test/">
                 Free Shelf Test
               </a>
-              <a className="hs-btn hs-btn-quiet" href="/tools/cover-brief/">
-                Free Cover Brief
+              <a className="hs-btn hs-btn-quiet" href="/#try">
+                Try your cover
               </a>
             </div>
-            {note("cover-design")}
             <p className="hs-fine">
-              One-time $99 USD · delivered within 5 business days of your clock-start date ·
-              full refund any time before work starts
+              One-time $29 USD · delivered within 7 business days of clock-start · credited toward
+              Cover Design $99 ·{" "}
+              <a href="/pricing/cover/">Need a new cover instead?</a>
             </p>
           </div>
 
@@ -321,18 +317,66 @@ export default function Landing({ onSignedIn, onScanStart, onOpenPrivacy, onOpen
           <p className="qbt-nojs">This tool needs scripts turned on in your browser.</p>
           <p className="qbt-note">
             A quick, general look done in your browser. It is not a critique of your design. For
-            written notes on what to fix first, see{" "}
+            written notes on what to fix first, get{" "}
             <a href="/pricing/cover-check/">Cover Check, $29</a>.
           </p>
           <p className="qbt-more">
+            <a className="hs-btn hs-btn-primary" href="/pricing/cover-check/" data-cta="try_cover_check">
+              Get Cover Check, $29
+            </a>{" "}
             <a href="/quiz/">Not sure of your style? Take the 1 minute style quiz.</a>
           </p>
+        </section>
+
+        <section className="hs-section hs-cover" id="landing-cover-check" aria-labelledby="cover-check-heading">
+          <div className="hs-card hs-cover-card">
+            <div className="hs-cover-what">
+              <p className="hs-eyebrow">Already have a cover?</p>
+              <h2 id="cover-check-heading">Cover Check, $29</h2>
+              <ul className="hs-checks">
+                <li>Written critique of the cover you already have</li>
+                <li>What works, what&rsquo;s holding it back, what to fix first</li>
+                <li>At least 3 usable fixes, or a full refund</li>
+                <li>Delivered within 7 business days of clock-start</li>
+              </ul>
+              <p className="hs-muted">
+                The $29 is credited toward Cover Design. Try the free{" "}
+                <a href="/tools/shelf-test/">Shelf Test</a> or{" "}
+                <a href="/#try">Try your cover</a> first if you want a quick look.
+              </p>
+            </div>
+            <div className="hs-cover-how">
+              <h3>How it works</h3>
+              <ol className="hs-steps">
+                <li>
+                  <strong>Check out.</strong> One-time payment of $29 USD. No subscription, no
+                  limited batch.
+                </li>
+                <li>
+                  <strong>Reply to the intake email.</strong> Quillbench emails within 1 business
+                  day and asks for your cover, genre and blurb.
+                </li>
+                <li>
+                  <strong>Get your notes.</strong> Clock starts when those three arrive. Notes
+                  within 7 business days.
+                </li>
+              </ol>
+            </div>
+            <div className="hs-card-actions">
+              <a className="hs-btn hs-btn-primary" href="/pricing/cover-check/">
+                Get Cover Check, $29
+              </a>
+              <a className="hs-text-link" href="/pricing/cover-check/sample/">
+                See a sample Cover Check
+              </a>
+            </div>
+          </div>
         </section>
 
         <section className="hs-section hs-cover" id="landing-cover" aria-labelledby="cover-heading">
           <div className="hs-card hs-cover-card">
             <div className="hs-cover-what">
-              <p className="hs-eyebrow">Cover Design</p>
+              <p className="hs-eyebrow">Need a new cover?</p>
               <h2 id="cover-heading">What you get for $99</h2>
               <ul className="hs-checks">
                 {COVER_INCLUDES.map((item) => (
