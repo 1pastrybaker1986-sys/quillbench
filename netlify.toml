@@ -200,5 +200,16 @@
 
 # /* -> /index.html catch-all removed so unknown paths return 404.html with status 404.
 
+# Daily retention jobs from the live publish config.
+[functions."studio-intake-purge"]
+  schedule = "@daily"
+
+[functions."order-status-purge"]
+  schedule = "@daily"
+
+[functions."studio-upload"]
+  node_bundler = "esbuild"
+  external_node_modules = ["sharp"]
+
 [functions]
   directory = "netlify/functions"

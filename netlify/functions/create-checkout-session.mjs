@@ -3,17 +3,30 @@
  * Secret key + price ids live in Netlify env only — never log them.
  */
 import Stripe from "stripe";
+import { openOrdersStore, recordCheckoutOrder } from "./lib/order-record.mjs";
+
+const ORDER_WRITE_MS = 1500;
+function withTimeout(promise, ms = ORDER_WRITE_MS) {
+  let t;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      t = setTimeout(() => reject(new Error("order-record timeout")), ms);
+    }),
+  ]).finally(() => clearTimeout(t));
+}
+
 
 // full-edit and marketing removed Sep 30 2026 (Sarah approved packet v2, 9:52 AM): deliverables undefined, archived.
 const ALLOWED_PACKAGES = new Set([
-  "cover-check",
   "cover-design",
   "studio-bundle",
+  "cover-check",
+  "cover-brief-method",
 ]);
 
-const PROD_ORIGIN = "https://quillbench.app";
-const ALLOWED_HOST =
-  /^(?:www\.)?quillbench\.app$|^quillbench\.netlify\.app$|^[a-z0-9-]+--quillbench\.netlify\.app$/;
+const PROD_ORIGIN = "https://quillbench.netlify.app";
+const ALLOWED_HOST = /^(quillbench\.netlify\.app|[a-z0-9-]+--quillbench\.netlify\.app)$/;
 
 /** Origin of the deploy that served this request (prod or a Netlify preview); anything else falls back to prod. */
 function siteOrigin(event) {
@@ -34,15 +47,11 @@ function sameOriginOr(candidate, origin, fallback) {
 
 const PRICE_ENV_BY_PACKAGE = {
   "full-edit": "STRIPE_PRICE_FULL_EDIT",
-  "cover-check": "STRIPE_PRICE_COVER_CHECK",
   "cover-design": "STRIPE_PRICE_COVER_DESIGN",
   marketing: "STRIPE_PRICE_MARKETING",
   "studio-bundle": "STRIPE_PRICE_STUDIO_BUNDLE",
-};
-
-/** Dedicated thank-you pages when the package has its own post-pay path. */
-const SUCCESS_PATH_BY_PACKAGE = {
-  "cover-check": "/thank-you/cover-check/",
+  "cover-check": "STRIPE_PRICE_COVER_CHECK",
+  "cover-brief-method": "STRIPE_PRICE_COVER_BRIEF_METHOD",
 };
 
 
@@ -120,8 +129,9 @@ export async function handler(event) {
 
   const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
   if (!secretKey) {
+    console.error("create-checkout-session: missing STRIPE_SECRET_KEY");
     return json(503, {
-      error: "Checkout is not configured on the server (missing STRIPE_SECRET_KEY).",
+      error: "Checkout is unavailable right now. Please try again, or email sarah@brundigebusiness.com.",
     });
   }
 
@@ -138,25 +148,27 @@ export async function handler(event) {
 
   if (!ALLOWED_PACKAGES.has(packageId)) {
     return json(400, {
-      error: "Invalid packageId. Allowed: cover-check, cover-design, studio-bundle.",
+      error: "Invalid packageId. Allowed: cover-design, studio-bundle, cover-check, cover-brief-method.",
     });
   }
 
   // Success/cancel URLs are built on the server (packet softlaunch-successurl v1 item c, Rook 9:55 AM).
   // The client's successUrl is ignored so no caller can redirect buyers elsewhere.
   const origin = siteOrigin(event);
-  const successPath = SUCCESS_PATH_BY_PACKAGE[packageId] || "/thank-you/";
-  const serverSuccessUrl = `${origin}${successPath}?pkg=${encodeURIComponent(packageId)}&session_id={CHECKOUT_SESSION_ID}`;
-  const defaultCancel =
-    packageId === "cover-check"
-      ? `${origin}/pricing/cover-check/?checkout=cancel`
-      : `${origin}/?checkout=cancel&pkg=${encodeURIComponent(packageId)}`;
-  const serverCancelUrl = sameOriginOr(cancelUrl, origin, defaultCancel);
+  // Cover Check has its own thank-you page (same path the old $29 Payment Link redirected to).
+  // Cover Brief Method ($19) thank-you verifies the paid session and reveals the PDF link.
+  const serverSuccessUrl = packageId === "cover-check"
+    ? `${origin}/thank-you/cover-check/?session_id={CHECKOUT_SESSION_ID}`
+    : packageId === "cover-brief-method"
+    ? `${origin}/thank-you/cover-brief-method/?session_id={CHECKOUT_SESSION_ID}`
+    : `${origin}/thank-you/?pkg=${encodeURIComponent(packageId)}&session_id={CHECKOUT_SESSION_ID}`;
+  const serverCancelUrl = sameOriginOr(cancelUrl, origin, `${origin}/?checkout=cancel&pkg=${encodeURIComponent(packageId)}`);
 
   const priceId = resolvePriceId(packageId, clientPriceId);
   if (!priceId) {
+    console.error(`create-checkout-session: no price for ${packageId}; set ${PRICE_ENV_BY_PACKAGE[packageId]}`);
     return json(503, {
-      error: `No Stripe price configured for ${packageId}. Set ${PRICE_ENV_BY_PACKAGE[packageId]} on Netlify.`,
+      error: "Checkout is unavailable right now. Please try again, or email sarah@brundigebusiness.com.",
     });
   }
 
@@ -186,9 +198,23 @@ export async function handler(event) {
         ...fields,
         allow_promotion_codes: true,
       });
-    } else if (packageId === "cover-design" || packageId === "cover-check") {
-      // Cover Design $99 and Cover Check $29 are fixed catalog prices; no promo-code field.
-      session = await createCheckoutSession(stripe, fields);
+    } else if (packageId === "cover-check") {
+      // Match the old $29 Payment Link: automatic tax on, own thank-you page.
+      session = await createCheckoutSession(stripe, {
+        ...fields,
+        automatic_tax: { enabled: true },
+        payment_intent_data: { metadata: { packageId } },
+      });
+    } else if (packageId === "cover-brief-method") {
+      // Match the live $19 Payment Link: fixed price, no promo codes, automatic tax off.
+      session = await createCheckoutSession(stripe, {
+        ...fields,
+        payment_intent_data: { metadata: { packageId } },
+      });
+    } else if (packageId === "cover-design") {
+      // Cover Design is a fixed $99 with a promo-code field for unique single-use
+      // COVERCHECK29 / SERIES25 codes (Sarah 3:34 PM CT Nov 3, 2026, via Rook card t2591s9836).
+      session = await createCheckoutSession(stripe, { ...fields, allow_promotion_codes: true });
     } else {
       session = await createCheckoutSession(stripe, {
         ...fields,
@@ -197,7 +223,24 @@ export async function handler(event) {
     }
 
     if (!session.url) {
-      return json(502, { error: "Stripe did not return a Checkout URL." });
+      console.error("create-checkout-session: Stripe returned no Checkout URL");
+      return json(502, { error: "Checkout is unavailable right now. Please try again, or email sarah@brundigebusiness.com." });
+    }
+
+    // Plan #11: record the order (Cover Design / Studio Bundle with an intake code) so the buyer
+    // can look it up by code. Best effort: a store problem or a hung write (1.5s timeout) never blocks checkout.
+    if (packageId === "cover-design" || packageId === "studio-bundle") {
+      try {
+        await withTimeout(recordCheckoutOrder(openOrdersStore(event), {
+          packageId,
+          intakeId: payload.intakeId,
+          bookTitle: payload.bookTitle,
+          bookId: payload.bookId,
+          sessionId: session.id,
+        }));
+      } catch {
+        /* never block checkout, including a hung store write */
+      }
     }
 
     return json(200, { url: session.url });
@@ -209,7 +252,7 @@ export async function handler(event) {
     // Do not log secret key or raw env; only a generic failure note.
     console.error("create-checkout-session failed:", message);
     return json(502, {
-      error: `Could not create Checkout Session. ${message}`,
+      error: "Could not start checkout. Please try again, or email sarah@brundigebusiness.com.",
     });
   }
 }

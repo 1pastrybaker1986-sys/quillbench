@@ -240,7 +240,7 @@ export default function Landing({ onSignedIn, onScanStart, onOpenPrivacy, onOpen
             <h1 id="landing-headline">Know what to fix on your cover.</h1>
             <p className="hs-lede">
               Start free with Shelf Test or Try your cover. When you want written notes from
-              Sarah, Cover Check is $29 — what works, what&rsquo;s holding it back, and what to
+              Sarah, Cover Check is $29, what works, what&rsquo;s holding it back, and what to
               fix first.
             </p>
             <div className="hs-cta-row">
@@ -555,7 +555,7 @@ export default function Landing({ onSignedIn, onScanStart, onOpenPrivacy, onOpen
               <p className="lede">
                 {cloudOn
                   ? "Optional: enter your email to get a sign-in link. Once you're signed in, the Works in Progress on this device are copied to your Quillbench account. Choose Start on this device to keep everything in this browser only."
-                  : "Email sign-in stays on this device. Or start free with an empty Works in Progress — same Write, Scan, and tools."}
+                  : "Email sign-in stays on this device. Or start free with an empty Works in Progress, same Write, Scan, and tools."}
               </p>
               <label className="field" htmlFor="email">
                 Email

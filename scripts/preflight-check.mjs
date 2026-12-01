@@ -868,7 +868,9 @@ function checkStripe() {
   if (existsFile(index)) surfaces.push(index);
   for (const abs of surfaces) {
     const text = read(abs);
-    for (const match of text.matchAll(/https:\/\/buy\.stripe\.com\/[^\s"'<>]*/g)) {
+    // A bare https://buy.stripe.com/ prefix is how click tracking finds Payment Links.
+    // It is not a checkout URL. Only a link with an id is checked.
+    for (const match of text.matchAll(/https:\/\/buy\.stripe\.com\/[A-Za-z0-9][^\s"'<>]*/g)) {
       const url = match[0].replace(/[),;]+$/, "");
       if (PAYMENT_LINK.test(url)) continue;
       add("stripe", rel(abs), lineNumberAt(text, match.index ?? 0), `invalid Stripe Payment Link ${url}.`);

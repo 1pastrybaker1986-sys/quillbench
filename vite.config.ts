@@ -1,6 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { execSync } from "node:child_process";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const rootDir = fileURLToPath(new URL(".", import.meta.url));
 
 function buildSha(): string {
   try {
@@ -11,8 +15,8 @@ function buildSha(): string {
 }
 const QB_BUILD = buildSha();
 
-// SPA-friendly static build: single index.html entry; host must rewrite
-// unknown paths to /index.html (see ../DEPLOY.md). No Origin in this tree.
+// The marketing site is static HTML in public/ (including public/index.html).
+// The writing app is this Vite entry and is published at /app/.
 export default defineConfig({
   plugins: [
     react(),
@@ -31,6 +35,9 @@ export default defineConfig({
     outDir: "dist",
     emptyOutDir: true,
     sourcemap: false,
+    rollupOptions: {
+      input: resolve(rootDir, "app/index.html"),
+    },
   },
   server: {
     host: true,

@@ -31,7 +31,7 @@ export default function ExportBuyNudge({ onSeePackages, onDismiss }: Props) {
       <p className="export-buy-nudge-lede">
         Cover, print wrap, proofread, blurb polish, and 6 promo graphics for <strong>{soft} USD</strong>{" "}
         for the first 10 authors, then {formatCatalogBundlePrice()}. Checkout applies <strong>{SOFT_LAUNCH.couponCode}</strong>{" "}
-        automatically — price is {soft} USD, not $4.49.
+        automatically, price is {soft} USD, not $4.49.
       </p>
       <div className="export-buy-nudge-actions">
         <button

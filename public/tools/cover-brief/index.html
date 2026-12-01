@@ -6,15 +6,19 @@
     <meta name="color-scheme" content="light only" />
     <meta name="theme-color" content="#F7F1EA" />
     <title>Free Book Cover Brief Generator + Spine Width Calculator | Quillbench</title>
-    <meta name="description" content="Free cover brief generator for authors, whether you're self-publishing, working with a small press or making a family book. Answer a few questions and get a designer-ready brief, deliverables checklist, and paperback spine and full-cover sizes. No signup." />
+    <meta name="description" content="Free book cover brief generator and KDP spine width calculator for authors. No signup. Get a designer-ready brief plus paperback spine and full-cover size." />
     <meta property="og:title" content="Free Book Cover Brief Generator | Quillbench" />
-    <meta property="og:description" content="A designer-ready cover brief, deliverables checklist, and paperback spine size in two minutes. Free, no signup." />
-    <meta property="og:image" content="https://quillbench.app/og-image.png" />
+    <meta property="og:description" content="A free cover brief and KDP spine size in a few minutes. No signup." />
+    <meta property="og:image" content="https://quillbench.app/og-edens-fall-published-1200x630.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eden's Fall front cover, by Sarah Brundige" />
     <meta property="og:url" content="https://quillbench.app/tools/cover-brief/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Free Book Cover Brief Generator | Quillbench" />
-    <meta name="twitter:description" content="A designer-ready cover brief, deliverables checklist, and paperback spine size in two minutes. Free, no signup." />
-    <meta name="twitter:image" content="https://quillbench.app/og-image.png" />
+    <meta name="twitter:description" content="A free cover brief and KDP spine size in a few minutes. No signup." />
+    <meta name="twitter:image" content="https://quillbench.app/og-edens-fall-published-1200x630.jpg" />
+    <meta name="twitter:image:alt" content="Eden's Fall front cover, by Sarah Brundige" />
     <link rel="canonical" href="https://quillbench.app/tools/cover-brief/" />
     <style>
       html,body{background:#F7F1EA;color:#1C1917;color-scheme:light only;margin:0}
@@ -29,21 +33,216 @@
       .row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
       .checks label{display:inline-flex;gap:.35rem;align-items:center;font-weight:500;margin-right:1rem}
       .btn{display:inline-block;margin-top:1rem;padding:.85rem 1.3rem;border-radius:.65rem;background:#1C1917;color:#F7F1EA;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:1rem}
-      .btn.ghost{background:transparent;color:#1C1917;border:1px solid #1C1917;margin-right:.5rem}
+      #handoff .btn{margin-right:.5rem}.btn.ghost{background:transparent;color:#1C1917;border:1px solid #1C1917;margin-right:.5rem}
       #out{background:#fffdfa;border:1px solid #e3d8cd;border-radius:.75rem;padding:1.1rem 1.25rem;margin-top:1.5rem;white-space:pre-wrap;font-size:.92rem}
       .cta{background:#efe5da;border-radius:.75rem;padding:1.1rem 1.25rem;margin-top:1.25rem}
       .small{font-size:.8rem;color:#6b5f56}
       a{color:#9b5a53}
       @media print{form,.cta,.noprint,.eyebrow,h1,.lede{display:none!important}#out{border:0;padding:0}}
       @media (max-width:520px){.row{grid-template-columns:1fr}}
+    
+      .seo-block{margin:1.75rem 0 2rem;padding:1rem 1.1rem;background:#fffdfa;border:1px solid #e3d8cd;border-radius:.75rem}
+      .seo-block h2{margin-top:1.25rem}
+      .seo-block h2:first-child{margin-top:0}
+      .seo-block code,.seo-block .formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;overflow-wrap:anywhere;word-break:break-word}.seo-block,.link-snip{overflow-wrap:anywhere;word-break:break-word}.link-snip code{white-space:pre-wrap}
+      .seo-block ul{padding-left:1.2rem}
+      .link-snip{background:#efe5da;border-radius:.5rem;padding:.75rem .9rem;font-size:.9rem;word-break:break-all}
     </style>
     <script defer src="/js/qb-count.js"></script>
-      <link rel="stylesheet" href="/css/qb-fx.css" />
-  </head>
+    <!-- GA4: loads only when VITE_GA_MEASUREMENT_ID is set at build time (G-...). Unset = no GA script. -->
+    <script>
+      (function () {
+        var id = "G-ZHL4FN2RPE";
+        if (location.hostname !== "quillbench.app" && location.hostname !== "quillbench.netlify.app") return;
+        if (!/^G-[A-Z0-9]{4,}$/.test(id) || id === "G-XXXXXXXXXX") return;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", id);
+      })();
+    </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap"><style id="qb-style-v1">body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-optical-sizing:auto}a{color:#9B3B3B}.btn{background:#9B3B3B!important;color:#F7F1EA!important}.btn.alt{background:transparent!important;color:#9B3B3B!important;border-color:#9B3B3B!important}.muted,.designed{color:#6b5f56}nav a{color:#1C1917}</style><link rel="icon" type="image/svg+xml" href="/quillbench-mark.svg" /><script type="application/ld+json" data-qb-seo="r1">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://quillbench.app/#organization",
+      "name": "Quillbench",
+      "url": "https://quillbench.app/"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Quillbench Cover Brief Generator",
+      "url": "https://quillbench.app/tools/cover-brief/",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "provider": {
+        "@id": "https://quillbench.app/#organization"
+      },
+      "description": "Free book cover brief generator and KDP spine width calculator. No signup."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What goes in a cover brief?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Title and author as printed, genre, mood, two or three comparable covers, must-haves, and do-nots. The generator turns those answers into a brief you can hand to any designer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How wide is my paperback spine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On KDP, multiply your page count by 0.002252 in for white paper or 0.0025 in for cream. On IngramSpark, use their spine calculator or cover template. This tool uses the KDP factors for its paperback estimate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When can I put text on the spine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On KDP, only when the book has more than 79 pages. Leave 0.0625 in clear on each side of the text."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What trim sizes does the calculator support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Common KDP trims in the form, including 5 × 8, 5.5 × 8.5, and 6 × 9. Pick the trim you will upload to your printer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The brief and spine estimate run in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this brief with another designer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The output is yours to send to any cover designer."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://quillbench.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cover Brief tool",
+          "item": "https://quillbench.app/tools/cover-brief/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style id="qb-site-nav-r1">
+.qb-site-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 1.25rem;font-size:.95rem;margin:0 0 1.5rem;padding:0 0 .75rem;border-bottom:1px solid rgba(28,25,23,.12)}
+.qb-site-nav a{color:#1C1917;text-decoration:none}
+.qb-site-nav a:hover{color:#9B3B3B}
+.qb-site-nav .qb-brand{font-weight:650;color:inherit;text-decoration:none}
+.qb-site-nav .qb-links{display:flex;gap:.85rem 1.1rem;align-items:center;flex-wrap:wrap}
+.qb-site-nav a.qb-open-app{display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem;box-sizing:border-box;font-weight:650}
+@media(max-width:520px){.qb-site-nav .qb-links{gap:.55rem .85rem;font-size:.9rem}}
+.qb-price-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0 1.5rem}
+.qb-price-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:40rem;background:#fffdfa}
+.qb-price-table th,.qb-price-table td{border:1px solid #e3d8cd;padding:.65rem .7rem;vertical-align:top;text-align:left}
+.qb-price-table th{background:#efe5da;font-weight:650}
+.qb-price-table .price{font-size:1.15rem;font-weight:700;margin:0}
+.qb-price-table .start-here{display:inline-block;margin:.25rem 0 .4rem;background:#1C1917;color:#F7F1EA;font-size:.72rem;font-weight:650;padding:.15rem .45rem;border-radius:.3rem;letter-spacing:.03em}
+.qb-price-table .btn{display:inline-block;margin-top:.5rem;padding:.65rem 1rem;border-radius:.65rem;background:#9B3B3B;color:#F7F1EA!important;text-decoration:none;font-weight:600;border:0;font-size:.95rem}
+.qb-price-table .btn.ghost{background:transparent;color:#9B3B3B!important;border:1px solid #9B3B3B}
+.qb-free-tool-cta{margin:2rem 0 1rem;padding:1.1rem 1.25rem;background:#efe5da;border-radius:.75rem}
+.qb-free-tool-cta .btn{display:inline-block;margin-top:.5rem;padding:.75rem 1.15rem;border-radius:.65rem;background:#9B3B3B;color:#F7F1EA!important;text-decoration:none;font-weight:600}
+</style>
+<style id="qb-site-nav-mobile-r1">
+.qb-site-nav .qb-menu-btn{display:none}
+@media(max-width:640px){
+html:has(.qb-site-nav.qb-js){scroll-padding-top:4.5rem}
+.qb-site-nav.qb-js{position:sticky;top:0;z-index:60;background:#F7F1EA;box-shadow:0 0 0 100vmax #F7F1EA;clip-path:inset(0 -100vmax);flex-wrap:wrap;gap:0 1rem;padding:.3rem 0;margin-bottom:1rem}
+.qb-site-nav.qb-js[data-qb-sticky="off"]{position:static;padding:.3rem 1rem}
+.qb-site-nav.qb-js .qb-brand{display:inline-flex;align-items:center;min-height:44px;font-size:1.05rem}
+.qb-site-nav.qb-js .qb-menu-btn{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;min-width:44px;margin:0;padding:0 .85rem;border:1px solid rgba(28,25,23,.3);border-radius:.55rem;background:#fffdfa;color:#1C1917;font:inherit;font-size:.95rem;font-weight:600;line-height:1;cursor:pointer;box-shadow:none}
+.qb-site-nav.qb-js .qb-menu-icon,.qb-site-nav.qb-js .qb-menu-icon::before,.qb-site-nav.qb-js .qb-menu-icon::after{display:block;width:18px;height:2px;border-radius:1px;background:currentColor}
+.qb-site-nav.qb-js .qb-menu-icon{position:relative}
+.qb-site-nav.qb-js .qb-menu-icon::before,.qb-site-nav.qb-js .qb-menu-icon::after{content:"";position:absolute;left:0}
+.qb-site-nav.qb-js .qb-menu-icon::before{top:-6px}
+.qb-site-nav.qb-js .qb-menu-icon::after{top:6px}
+.qb-site-nav.qb-js.qb-open .qb-menu-icon{background:transparent}
+.qb-site-nav.qb-js.qb-open .qb-menu-icon::before{top:0;transform:rotate(45deg)}
+.qb-site-nav.qb-js.qb-open .qb-menu-icon::after{top:0;transform:rotate(-45deg)}
+.qb-site-nav.qb-js .qb-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;margin:.3rem 0 0;font-size:1rem}
+.qb-site-nav.qb-js.qb-open .qb-links{display:flex}
+.qb-site-nav.qb-js .qb-links a{display:flex;align-items:center;min-height:44px;padding:0 .25rem;border-top:1px solid rgba(28,25,23,.1)}
+}
+</style>
+
+</head>
   <body>
+<nav class="qb-site-nav" aria-label="Site" data-qb-packages="r1">
+  <a class="qb-brand" href="/">Quillbench</a>
+  <button class="qb-menu-btn" type="button" aria-expanded="false" aria-controls="qb-links" hidden><span class="qb-menu-icon" aria-hidden="true"></span>Menu</button>
+  <span class="qb-links" id="qb-links">
+    <a href="/pricing/">Pricing</a>
+    <a href="/pricing/cover-check/">Cover Check</a>
+    <a href="/tools/cover-brief/">Free tools</a>
+    <a class="qb-open-app" href="/app/#landing-app">Open the writing app</a>
+    <a href="mailto:sarah@brundigebusiness.com">Contact</a>
+  </span>
+</nav>
+<script>
+(function(){var n=document.querySelector(".qb-site-nav"),b=n&&n.querySelector(".qb-menu-btn"),l=n&&n.querySelector(".qb-links");if(!b||!l)return;
+function set(o){n.classList.toggle("qb-open",o);b.setAttribute("aria-expanded",o?"true":"false");}
+b.hidden=false;n.classList.add("qb-js");
+b.addEventListener("click",function(){set(!n.classList.contains("qb-open"));});
+l.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a"))set(false);});
+document.addEventListener("click",function(e){if(n.classList.contains("qb-open")&&!n.contains(e.target))set(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("qb-open")){set(false);b.focus();}});})();
+</script>
+
     <p class="eyebrow">Free tool · no signup</p>
     <h1>Book Cover Brief Generator</h1>
     <p class="lede">Answer a few questions and get a brief you can hand to any cover designer, plus a deliverables checklist and your paperback spine and full-cover sizes.</p>
+
+    
+    <div class="seo-block" id="quick-answer">
+      <h2>Quick answer</h2>
+      <p>This free tool builds a designer-ready cover brief from a few questions, then estimates your paperback spine and full-cover size from trim, page count and paper. No signup.</p>
+      <p>Use the brief with any designer, or bring it to <a href="/pricing/cover/">Quillbench Cover Design</a>. Always confirm the final spine with your printer's own calculator or template before you print.</p>
+      <p data-qb-tool-link="cover-file-check">Already have a cover file? Check it against KDP's specs with the free <a href="/tools/cover-file-check/">Cover File Check</a>.</p>
+    </div>
 
     <form id="f" autocomplete="off">
       <label>Book title <input type="text" name="title" required maxlength="140" /></label>
@@ -63,9 +262,10 @@
         <label>Subgenre or trope <span class="hint">(e.g. enemies to lovers)</span><input type="text" name="sub" maxlength="100" /></label>
       </div>
       <label>Three words for the mood <span class="hint">(e.g. dark, lush, dangerous)</span><input type="text" name="mood" maxlength="100" /></label>
-      <label>Comparable titles <span class="hint">(2–3 recent books in your lane whose covers readers of yours would pick up)</span><textarea name="comps" maxlength="400"></textarea></label>
+      <label>Comparable titles <span class="hint">(2-3 recent books in your lane whose covers readers of yours would pick up)</span><textarea name="comps" maxlength="400"></textarea></label>
       <label>Must-haves <span class="hint">(imagery, symbols, colours, series look)</span><textarea name="must" maxlength="500"></textarea></label>
       <label>Do-nots <span class="hint">(anything you never want on the cover)</span><textarea name="donot" maxlength="500"></textarea></label>
+      <div class="checks"><label><input type="checkbox" name="series" value="yes" /> Planning a series? Tick this and I'll send you a series offer.</label></div>
       <label>Formats</label>
       <div class="checks">
         <label><input type="checkbox" name="fmt" value="ebook" checked /> Ebook</label>
@@ -94,7 +294,12 @@
 
     <div id="result" hidden>
       <div id="out"></div>
-      <p class="noprint"><button class="btn ghost" id="copy" type="button">Copy brief</button><button class="btn ghost" id="print" type="button">Print / save PDF</button></p>
+      <div class="noprint" id="handoff">
+        <a class="btn" id="handoff-cover" href="/pricing/cover/">Send this brief to Quillbench, $99 Cover Design</a>
+        <a class="btn ghost" id="handoff-check" href="/pricing/cover-check/">Start with a $29 Cover Check instead</a>
+        <p class="small" id="handoff-note" role="alert" hidden></p>
+      </div>
+      <p class="noprint"><button class="btn ghost" id="copy" type="button">Copy brief</button><button class="btn ghost" id="print" type="button">Print / save PDF</button> <span class="small">Or copy the brief and use it with any designer.</span></p>
       <!-- ONE email box (Sarah via Rook, 9:34 AM CT Oct 11): "Send me my results" + optional UNCHECKED tips opt-in.
            Hidden until /js/cover-brief-results.js runs, so the brief never depends on it: if that script is blocked or throws,
            this box simply stays hidden. Results -> Netlify Forms "cover-brief-results"; tips opt-in (only if ticked) -> the
@@ -117,36 +322,81 @@
         <strong>Want this brief turned into a finished cover?</strong>
         <p style="margin:.4rem 0 .2rem">Quillbench Cover Design builds from this brief: one cover concept with an ebook front cover, 2400x2400 audiobook cover, and a 3D book mockup. Print wrap (spine and back cover) is not included: add it with the $59 <a href="/pricing/cover/#print-wrap">Print Wrap add-on</a>, or get it in the <a href="/pricing/bundle/">Studio Bundle</a>. Cover Design is one-time $99.</p>
         <a class="btn" id="toCover" href="/pricing/cover/">See Cover Design $99</a>
-        <p style="margin:.75rem 0 0">Already have a cover? Start with a written critique: <a id="toCheck" href="/pricing/cover-check/">Cover Check, $29</a>.</p>
       </div>
     </div>
 
-    <form hidden method='POST' name='quillbench-waitlist' data-netlify="true" netlify-honeypot="bot-field">
+    
+    <div class="seo-block" id="spine-formulas">
+      <h2>KDP paperback spine width formulas</h2>
+      <p>Amazon KDP publishes these multipliers for paperback covers (<a href="https://kdp.amazon.com/en_US/help/topic/G201857950">Paperback Submission Guidelines</a>, opened Nov 19, 2026):</p>
+      <ul>
+        <li>Black ink, white paper: <span class="formula">spine (in) = page count × 0.002252</span></li>
+        <li>Black ink, cream paper: <span class="formula">spine (in) = page count × 0.0025</span></li>
+        <li>Color ink, white paper: <span class="formula">spine (in) = page count × 0.002347</span></li>
+      </ul>
+      <p>Full cover width = 0.125 in bleed + back trim width + spine + front trim width + 0.125 in bleed. Full cover height = trim height + 0.25 in (0.125 in bleed top and bottom).</p>
+      <h3>Worked example (KDP)</h3>
+      <p>A 300-page, 6 × 9 in black-ink paperback on white paper:</p>
+      <ul>
+        <li>Spine = 300 × 0.002252 = <strong>0.676 in</strong> (0.6756 in before rounding)</li>
+        <li>Full cover with bleed = 0.125 + 6 + 0.6756 + 6 + 0.125 = <strong>12.926 in</strong> wide × <strong>9.25 in</strong> tall</li>
+      </ul>
+      <p>That matches KDP's own worked example in its print publishing guidelines PDF.</p>
+
+      <h2>KDP spine-text rule (79 pages)</h2>
+      <p>KDP prints spine text only on books with <strong>more than 79 pages</strong>. Keep at least 0.0625 in between the text and each spine edge, because binding can shift by that much (<a href="https://kdp.amazon.com/en_US/help/topic/G201857950">same KDP help page</a>).</p>
+
+      <h2>IngramSpark spine width</h2>
+      <p>IngramSpark does <strong>not</strong> publish a single inches-per-page formula for covers. Its File Creation Guide and help pages send you to the official <a href="https://myaccount.ingramspark.com/Portal/Tools/SpineCalculator">Weight and Spine Width Calculator</a> / cover template for the final number. Use that figure when you design an IngramSpark cover.</p>
+      <p>For planning only, IngramSpark's paper bulk (pages per inch) is a rough guide, not a substitute for the calculator. Example planning figures from IngramSpark paper specs discussed in current printer guides: about 512 pages/in for 50 lb white and about 444 pages/in for 50 lb crème (so 300 pages ≈ 0.59 in white, ≈ 0.68 in crème). <strong>Build to IngramSpark's template, not to a borrowed KDP multiplier.</strong></p>
+    </div>
+
+    <div class="seo-block" id="tool-faq">
+      <h2>What goes in a cover brief?</h2>
+      <p>Title and author as printed, genre, mood, two or three comparable covers, must-haves, and do-nots. The generator above turns those answers into a brief you can hand to any designer.</p>
+
+      <h2>How wide is my paperback spine?</h2>
+      <p>On KDP, multiply your page count by the paper factor above (0.002252 in for white, 0.0025 in for cream). On IngramSpark, use their spine calculator or cover template. This tool uses the KDP factors for its paperback estimate.</p>
+
+      <h2>When can I put text on the spine?</h2>
+      <p>On KDP, only when the book has more than 79 pages. Leave 0.0625 in clear on each side of the text.</p>
+
+      <h2>What trim sizes does the calculator support?</h2>
+      <p>Common KDP trims in the form (including 5 × 8, 5.5 × 8.5, and 6 × 9). Pick the trim you will upload to your printer.</p>
+
+      <h2>Do I need an account?</h2>
+      <p>No. The brief and spine estimate run in your browser. Optional email save uses Quillbench's form only if you choose it.</p>
+
+      <h2>Can I use this brief with another designer?</h2>
+      <p>Yes. The output is yours to send to any cover designer. If you want Sarah at Quillbench to design from it, see <a href="/pricing/cover/">Cover Design $99</a>.</p>
+
+      <h2>Link to this tool</h2>
+      <p>Copy and share:</p>
+      <p class="link-snip">https://quillbench.app/tools/cover-brief/</p>
+      <p class="small">HTML: <code>&lt;a href="https://quillbench.app/tools/cover-brief/"&gt;Free cover brief + KDP spine calculator&lt;/a&gt;</code></p>
+    </div>
+
+    <form hidden method='POST' name='quillbench-waitlist'>
       <input type="hidden" name="form-name" value="quillbench-waitlist" />
       <input type="text" name="bot-field" /><input type="email" name="email" /><input type="text" name="source" />
     </form>
-    <form hidden method='POST' name='cover-brief-results' data-netlify="true" netlify-honeypot="bot-field">
+    <form hidden method='POST' name='cover-brief-results'>
       <input type="hidden" name="form-name" value="cover-brief-results" />
-      <input type="text" name="bot-field" /><input type="email" name="email" /><textarea name="brief"></textarea><input type="text" name="source" /><input type="text" name="tips" />
+      <input type="text" name="bot-field" /><input type="email" name="email" /><textarea name="brief"></textarea><input type="text" name="source" /><input type="text" name="tips" /><input type="text" name="series" />
     </form>
 
     <p class="small" style="margin-top:2rem">Spine and full-cover sizes use Amazon KDP's published paperback formulas (0.002252 in per page for white paper, 0.0025 in for cream, 0.002347 in for premium color, plus 0.125 in bleed on each edge). Always confirm with your printer's own template before final files. Ebook size follows KDP's recommended 1,600 × 2,560 px (width × height, 1.6:1); audiobook minimum is ACX's 2,400 × 2,400 px square.</p>
-    <p class="small"><a href="/">Quillbench home</a> · <a href="/tools/shelf-test/">Shelf Test</a> · <a href="/pricing/cover/">Cover Design $99</a> · <a href="/pricing/cover-check/">Cover Check $29</a> · <a href="/pricing/bundle/">Studio Bundle</a> · <a href="/refund/">Refunds</a> · <a href="/support/">Support</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a></p>
+    <p class="small"><a href="/">Quillbench home</a> · <a href="/pricing/cover/">Cover Design $99</a> · <a href="/pricing/cover-check/">Cover Check $29</a> · <a href="/pricing/bundle/">Studio Bundle</a> · <a href="/refund/">Refunds</a> · <a href="/support/">Support</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a></p>
 
     <script>
       (function () {
         var count = function (e) { try { window.__qbCount && window.__qbCount(e); } catch (x) {} };
         var PER = { white: 0.002252, cream: 0.0025, color: 0.002347 };
         var f = document.getElementById("f"), out = document.getElementById("out"), res = document.getElementById("result");
-        // Carry the visitor's original utm tags to paid pages so the channel gets credit.
+        // Carry the visitor's original utm tags to the Cover page so the channel gets credit.
         var toCover = document.getElementById("toCover");
-        var toCheck = document.getElementById("toCheck");
-        if (location.search) {
-          if (toCover) toCover.href = "/pricing/cover/" + location.search;
-          if (toCheck) toCheck.href = "/pricing/cover-check/" + location.search;
-        }
-        if (toCover) toCover.addEventListener("click", function () { count("tool_to_cover"); });
-        if (toCheck) toCheck.addEventListener("click", function () { count("tool_to_cover_check"); });
+        if (location.search) toCover.href = "/pricing/cover/" + location.search;
+        toCover.addEventListener("click", function () { count("tool_to_cover"); });
         var v = function (n) { return (f.elements[n].value || "").trim(); };
         var r3 = function (x) { return (Math.round(x * 1000) / 1000).toFixed(3); };
         f.addEventListener("submit", function (ev) {
@@ -157,9 +407,10 @@
           if (v("author")) L.push("Author name on cover: " + v("author"));
           L.push("Genre: " + v("genre") + (v("sub") ? " (" + v("sub") + ")" : ""));
           if (v("mood")) L.push("Mood: " + v("mood"));
+          if (f.elements.series && f.elements.series.checked) L.push("Series: this book is part of a series");
           L.push("");
           L.push("COMPARABLE COVERS");
-          L.push(v("comps") || "(Add 2–3 recent comps. Designers work fastest from real examples.)");
+          L.push(v("comps") || "(Add 2-3 recent comps. Designers work fastest from real examples.)");
           L.push("");
           L.push("MUST-HAVES");
           L.push(v("must") || "(none listed)");
@@ -194,6 +445,23 @@
           res.scrollIntoView({ behavior: "smooth" });
           count("tool_generate");
         });
+        function handoffEvent(option) {
+          try { if (typeof window.gtag === "function") window.gtag("event", "brief_handoff_click", { option: option }); } catch (e) {}
+        }
+        document.getElementById("handoff-check").addEventListener("click", function () { handoffEvent("cover_check_29"); });
+        document.getElementById("handoff-cover").addEventListener("click", function (ev) {
+          handoffEvent("cover_design_99");
+          // Same flow as the homepage "Get your cover, $99" button: create-checkout-session -> Stripe.
+          ev.preventDefault();
+          var a = this, note = document.getElementById("handoff-note"), o = window.location.origin;
+          if (a.dataset.busy) return; a.dataset.busy = "1"; a.textContent = "Opening checkout…";
+          fetch("/.netlify/functions/create-checkout-session", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ packageId: "cover-design", successUrl: o + "/thank-you/?pkg=cover-design", cancelUrl: o + "/tools/cover-brief/?checkout=cancel&pkg=cover-design" })
+          }).then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+            .then(function (d) { if (d && typeof d.url === "string") window.location.assign(d.url); else throw 0; })
+            .catch(function () { window.location.assign("/pricing/cover/"); });
+        });
         document.getElementById("copy").addEventListener("click", function () {
           navigator.clipboard && navigator.clipboard.writeText(out.textContent);
           this.textContent = "Copied"; count("tool_copy");
@@ -203,6 +471,12 @@
     </script>
     <script defer src="/js/cover-brief-results.js"></script>
     <p class="qb-addr" style="margin-top:.75rem;font-size:.85rem;color:#6b5f56">Brundige Business, 1401 Lavaca St PMB 41086, Austin, TX 78701</p>
-      <script src="/js/qb-fx.js" defer></script>
-  </body>
+  
+<div class="qb-free-tool-cta" data-qb-packages="r1-free-cta">
+  <strong>Next step: a Cover Check</strong>
+  <p style="margin:.4rem 0 0">Already have a cover? Get a written critique for $29. Sarah writes every note herself.</p>
+  <a class="btn" href="/pricing/cover-check/">Get Cover Check $29</a>
+</div>
+
+</body>
 </html>

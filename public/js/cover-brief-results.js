@@ -26,7 +26,7 @@
       var bot = form.elements["bot-field"].value || "";
       var source = "cover-brief" + (location.search ? " " + location.search.slice(0, 120) : "");
       btn.disabled = true; btn.textContent = "Sending…";
-      post({ "form-name": "cover-brief-results", "bot-field": bot, email: email, brief: (out.textContent || "").slice(0, 6000), source: source, tips: tips ? "yes" : "no" })
+      post({ "form-name": "cover-brief-results", "bot-field": bot, email: email, brief: (out.textContent || "").slice(0, 6000), source: source, series: (function () { try { var sf = document.querySelector("#f input[name=series]"); return sf && sf.checked ? "yes" : "no"; } catch (x) { return "no"; } })(), tips: tips ? "yes" : "no" })
         .then(function () {
           form.hidden = true; form.style.display = "none"; ok.hidden = false;
           if (!tips) return;

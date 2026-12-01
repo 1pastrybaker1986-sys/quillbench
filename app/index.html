@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/quillbench-mark.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="theme-color" content="#F7F1EA" />
+    <style>html,body{background:#F7F1EA;color:#1C1917;color-scheme:light only}</style>
+    <meta
+      name="description"
+      content="The free Quillbench writing app. Write, scan typed pages into text, get grammar notes, edit, format, export a print PDF and EPUB, and import .docx, .pdf, .md, and .txt files."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Quillbench" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Quillbench writing app</title>
+    <link rel="canonical" href="https://quillbench.app/app/" />
+    <meta name="google-site-verification" content="Sk6nnUIyvgpHVPIKVJ9Il9rqoPLe60PsjSckLaObxiM" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Quillbench" />
+    <meta property="og:title" content="Quillbench writing app" />
+    <meta
+      property="og:description"
+      content="The free Quillbench writing app. Write, scan typed pages into text, get grammar notes, edit, format, export a print PDF and EPUB, and import .docx, .pdf, .md, and .txt files."
+    />
+    <meta property="og:url" content="https://quillbench.app/app/" />
+    <meta property="og:image" content="https://quillbench.app/og-edens-fall-published-1200x630.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eden's Fall front cover, by Sarah Brundige" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quillbench writing app" />
+    <meta
+      name="twitter:description"
+      content="The free Quillbench writing app. Write, scan typed pages into text, get grammar notes, edit, format, export a print PDF and EPUB, and import .docx, .pdf, .md, and .txt files."
+    />
+    <meta name="twitter:image" content="https://quillbench.app/og-edens-fall-published-1200x630.jpg" />
+    <meta name="twitter:image:alt" content="Eden's Fall front cover, by Sarah Brundige" />
+    <!-- Self-hosted fonts (OFL 1.1, /fonts/LICENSES/); same faces as the former Google Fonts stylesheet -->
+    <link href="/fonts/fonts.css" rel="stylesheet" />
+      <script defer src="/js/qb-count.js"></script>
+  </head>
+  <body>
+    <!-- Thin static crawler copy (outside React root) -->
+    <p id="qb-crawler" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+      The free Quillbench writing app. Write, scan typed pages into text, get grammar notes, edit, format, and export a print PDF and EPUB.
+      <a href="/">Quillbench home</a>.
+      <a href="/pricing/cover/">Cover Design</a>.
+      <a href="/pricing/cover-check/">Cover Check</a>.
+    </p>
+    <!-- Netlify Forms detection (SPA): enable notifications in Netlify → Forms → quillbench-waitlist -->
+    <form name="quillbench-waitlist" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
+      <input type="email" name="email" />
+      <input type="text" name="source" />
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

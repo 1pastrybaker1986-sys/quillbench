@@ -29,7 +29,7 @@ export const CHECKLIST: ChecklistItem[] = [
   {
     id: "ingram",
     label: "Ingram",
-    hint: "Wide print distribution — ISBN, wholesale discount, and returnability as needed.",
+    hint: "Wide print distribution, ISBN, wholesale discount, and returnability as needed.",
     optional: true,
   },
 ];

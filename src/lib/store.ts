@@ -212,7 +212,7 @@ function purgeTourSeedBooks(ownerId: string) {
 }
 
 const WRITER_COVER_NOTE =
-  "Print pack already attached — front, back, 300 dpi, and combined PDF. Don’t rebuild.";
+  "Print pack already attached, front, back, 300 dpi, and combined PDF. Don’t rebuild.";
 
 function sanitizeBook(book: Book): Book {
   let next = { ...book };

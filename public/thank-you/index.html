@@ -27,8 +27,102 @@
       .hidden{display:none}
       .foot{margin-top:2.5rem;font-size:.95rem}
     </style>
-  </head>
+      <!-- GA4: the measurement ID (G-ZHL4FN2RPE) is set right in the code below. Loads only on quillbench.app and quillbench.netlify.app, so previews send no hits. -->
+    <script>
+      (function () {
+        var id = "G-ZHL4FN2RPE";
+        if (location.hostname !== "quillbench.app" && location.hostname !== "quillbench.netlify.app") return;
+        if (navigator.webdriver) return; // skip our own headless/automated checks so they stop counting as users
+        if (!/^G-[A-Z0-9]{4,}$/.test(id) || id === "G-XXXXXXXXXX") return;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", id);
+      })();
+    </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap"><style id="qb-style-v1">body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-optical-sizing:auto}a{color:#9B3B3B}.btn{background:#9B3B3B!important;color:#F7F1EA!important}.btn.alt{background:transparent!important;color:#9B3B3B!important;border-color:#9B3B3B!important}.muted,.designed{color:#6b5f56}nav a{color:#1C1917}</style><link rel="icon" type="image/svg+xml" href="/quillbench-mark.svg" />    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://quillbench.app/thank-you/" />
+    <meta property="og:title" content="Quillbench | Thank you for your order" />
+    <meta property="og:description" content="Book covers and cover critiques from Sarah at Quillbench." />
+    <meta property="og:image" content="https://quillbench.app/og-edens-fall-published-1200x630.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eden's Fall front cover, by Sarah Brundige" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quillbench | Thank you for your order" />
+    <meta name="twitter:description" content="Book covers and cover critiques from Sarah at Quillbench." />
+    <meta name="twitter:image" content="https://quillbench.app/og-edens-fall-published-1200x630.jpg" />
+    <meta name="twitter:image:alt" content="Eden's Fall front cover, by Sarah Brundige" />
+    <script defer src="/js/qb-count.js"></script>
+
+<style id="qb-site-nav-r1">
+.qb-site-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 1.25rem;font-size:.95rem;margin:0 0 1.5rem;padding:0 0 .75rem;border-bottom:1px solid rgba(28,25,23,.12)}
+.qb-site-nav a{color:#1C1917;text-decoration:none}
+.qb-site-nav a:hover{color:#9B3B3B}
+.qb-site-nav .qb-brand{font-weight:650;color:inherit;text-decoration:none}
+.qb-site-nav .qb-links{display:flex;gap:.85rem 1.1rem;align-items:center;flex-wrap:wrap}
+.qb-site-nav a.qb-open-app{display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem;box-sizing:border-box;font-weight:650}
+@media(max-width:520px){.qb-site-nav .qb-links{gap:.55rem .85rem;font-size:.9rem}}
+.qb-price-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0 1.5rem}
+.qb-price-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:40rem;background:#fffdfa}
+.qb-price-table th,.qb-price-table td{border:1px solid #e3d8cd;padding:.65rem .7rem;vertical-align:top;text-align:left}
+.qb-price-table th{background:#efe5da;font-weight:650}
+.qb-price-table .price{font-size:1.15rem;font-weight:700;margin:0}
+.qb-price-table .start-here{display:inline-block;margin:.25rem 0 .4rem;background:#1C1917;color:#F7F1EA;font-size:.72rem;font-weight:650;padding:.15rem .45rem;border-radius:.3rem;letter-spacing:.03em}
+.qb-price-table .btn{display:inline-block;margin-top:.5rem;padding:.65rem 1rem;border-radius:.65rem;background:#9B3B3B;color:#F7F1EA!important;text-decoration:none;font-weight:600;border:0;font-size:.95rem}
+.qb-price-table .btn.ghost{background:transparent;color:#9B3B3B!important;border:1px solid #9B3B3B}
+.qb-free-tool-cta{margin:2rem 0 1rem;padding:1.1rem 1.25rem;background:#efe5da;border-radius:.75rem}
+.qb-free-tool-cta .btn{display:inline-block;margin-top:.5rem;padding:.75rem 1.15rem;border-radius:.65rem;background:#9B3B3B;color:#F7F1EA!important;text-decoration:none;font-weight:600}
+</style>
+<style id="qb-site-nav-mobile-r1">
+.qb-site-nav .qb-menu-btn{display:none}
+@media(max-width:640px){
+html:has(.qb-site-nav.qb-js){scroll-padding-top:4.5rem}
+.qb-site-nav.qb-js{position:sticky;top:0;z-index:60;background:#F7F1EA;box-shadow:0 0 0 100vmax #F7F1EA;clip-path:inset(0 -100vmax);flex-wrap:wrap;gap:0 1rem;padding:.3rem 0;margin-bottom:1rem}
+.qb-site-nav.qb-js[data-qb-sticky="off"]{position:static;padding:.3rem 1rem}
+.qb-site-nav.qb-js .qb-brand{display:inline-flex;align-items:center;min-height:44px;font-size:1.05rem}
+.qb-site-nav.qb-js .qb-menu-btn{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;min-width:44px;margin:0;padding:0 .85rem;border:1px solid rgba(28,25,23,.3);border-radius:.55rem;background:#fffdfa;color:#1C1917;font:inherit;font-size:.95rem;font-weight:600;line-height:1;cursor:pointer;box-shadow:none}
+.qb-site-nav.qb-js .qb-menu-icon,.qb-site-nav.qb-js .qb-menu-icon::before,.qb-site-nav.qb-js .qb-menu-icon::after{display:block;width:18px;height:2px;border-radius:1px;background:currentColor}
+.qb-site-nav.qb-js .qb-menu-icon{position:relative}
+.qb-site-nav.qb-js .qb-menu-icon::before,.qb-site-nav.qb-js .qb-menu-icon::after{content:"";position:absolute;left:0}
+.qb-site-nav.qb-js .qb-menu-icon::before{top:-6px}
+.qb-site-nav.qb-js .qb-menu-icon::after{top:6px}
+.qb-site-nav.qb-js.qb-open .qb-menu-icon{background:transparent}
+.qb-site-nav.qb-js.qb-open .qb-menu-icon::before{top:0;transform:rotate(45deg)}
+.qb-site-nav.qb-js.qb-open .qb-menu-icon::after{top:0;transform:rotate(-45deg)}
+.qb-site-nav.qb-js .qb-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;margin:.3rem 0 0;font-size:1rem}
+.qb-site-nav.qb-js.qb-open .qb-links{display:flex}
+.qb-site-nav.qb-js .qb-links a{display:flex;align-items:center;min-height:44px;padding:0 .25rem;border-top:1px solid rgba(28,25,23,.1)}
+}
+</style>
+
+</head>
   <body>
+<nav class="qb-site-nav" aria-label="Site" data-qb-packages="r1">
+  <a class="qb-brand" href="/">Quillbench</a>
+  <button class="qb-menu-btn" type="button" aria-expanded="false" aria-controls="qb-links" hidden><span class="qb-menu-icon" aria-hidden="true"></span>Menu</button>
+  <span class="qb-links" id="qb-links">
+    <a href="/pricing/">Pricing</a>
+    <a href="/pricing/cover-check/">Cover Check</a>
+    <a href="/tools/cover-brief/">Free tools</a>
+    <a class="qb-open-app" href="/app/#landing-app">Open the writing app</a>
+    <a href="mailto:sarah@brundigebusiness.com">Contact</a>
+  </span>
+</nav>
+<script>
+(function(){var n=document.querySelector(".qb-site-nav"),b=n&&n.querySelector(".qb-menu-btn"),l=n&&n.querySelector(".qb-links");if(!b||!l)return;
+function set(o){n.classList.toggle("qb-open",o);b.setAttribute("aria-expanded",o?"true":"false");}
+b.hidden=false;n.classList.add("qb-js");
+b.addEventListener("click",function(){set(!n.classList.contains("qb-open"));});
+l.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a"))set(false);});
+document.addEventListener("click",function(e){if(n.classList.contains("qb-open")&&!n.contains(e.target))set(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("qb-open")){set(false);b.focus();}});})();
+</script>
+
     <div id="state-checking">
       <p class="eyebrow">One moment</p>
       <h1>Checking your payment…</h1>
@@ -53,7 +147,7 @@
 
     <div class="card">
       <p id="delivery" style="margin:0"><strong>Delivery:</strong> Cover Design within 5 business days of your clock-start date. Studio Bundle within 14 business days of your clock-start date.</p>
-      <p style="margin:.5rem 0 0">Business days are Monday to Friday, not counting US public holidays. Your clock starts the day Quillbench emails to confirm your brief is complete (all 5 fields filled in and your files link opens), within 1 business day. Full refund before work starts. After that, refunds are case by case. Work starts on your clock-start date. <a href="/refund/">Refund policy</a></p>
+      <p style="margin:.5rem 0 0">Business days are Monday to Friday, not counting US public holidays. Your clock starts the day Quillbench emails to confirm your brief is complete (all 5 fields filled in and your files link opens), within 1 business day. Full refund within 5 business days of receiving your first version, no reason needed. Work starts on your clock-start date. <a href="/refund/">Refund policy</a></p>
     </div>
 
     <h2>What to send</h2>
@@ -65,7 +159,7 @@
     </ul>
     <p>Use the form below. It goes straight to Quillbench.</p>
 
-    <form id='intake' method='POST' name='quillbench-intake' data-netlify="true" netlify-honeypot="bot-field">
+    <form id='intake' method='POST' name='quillbench-intake'>
       <input type="hidden" name="form-name" value="quillbench-intake" />
       <input type="hidden" name="session_id" id="f-session" value="" />
       <p class="hidden"><label>Leave this empty <input name="bot-field" /></label></p>
@@ -103,8 +197,8 @@
     </div>
 
     <div class="card hidden" id="upsell">
-      <p style="margin:0"><strong>Want the whole launch done?</strong> The <a href="/pricing/bundle">Studio Bundle</a> adds a print wrap (spine and back), a proofread up to 40,000 words (a novella or short book), blurb polish, and 6 promo graphics sized from your approved cover. Writing a full-length novel? Most run 70,000 to 110,000 words. Email Quillbench for a quote before you buy. It's $499.</p>
-      <p style="margin:.5rem 0 0">Questions about upgrading? Email <a href="mailto:sarah@brundigebusiness.com">sarah@brundigebusiness.com</a>. Full refund before work starts. After that, refunds are case by case.</p>
+      <p style="margin:0"><strong>Want the whole launch done?</strong> The <a href="/pricing/bundle">Studio Bundle</a> adds a print wrap (spine and back), a proofread up to 40,000 words (a novella or short book), and blurb polish. Writing a full-length novel? Most run 70,000 to 110,000 words. Email Quillbench for a quote before you buy. It's $499.</p>
+      <p style="margin:.5rem 0 0">Questions about upgrading? Email <a href="mailto:sarah@brundigebusiness.com">sarah@brundigebusiness.com</a>. Full refund within 5 business days of receiving your first version, no reason needed.</p>
     </div>
     </div>
 
@@ -127,6 +221,7 @@
           if (pkg === "cover-check") { location.replace("/thank-you/cover-check/?session_id=" + encodeURIComponent(sid)); return; }
           show("paid");
           document.getElementById("f-session").value = sid;
+          (window.qbPurchase || function (p, s) { (window.qbPQ = window.qbPQ || []).push([p, s]); })(pkg, sid);
           if (!(pkg && NAMES[pkg])) return;
           try {
             var KEY = "quillbench.packages.v1";
@@ -187,5 +282,6 @@
       })();
     </script>
     <p class="qb-addr" style="margin-top:.75rem;font-size:.85rem;color:#6b5f56">Brundige Business, 1401 Lavaca St PMB 41086, Austin, TX 78701</p>
+  <script src="/js/qb-ga-events.js" defer></script>
   </body>
 </html>
