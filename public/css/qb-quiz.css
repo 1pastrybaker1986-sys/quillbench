@@ -1,0 +1,39 @@
+/* Quillbench style quiz (preview). */
+.qz{max-width:40rem;margin:0 auto}
+.qz h1{margin:.2rem 0 .4rem}
+.qz-lede{margin:0 0 1rem}
+.qz-card{background:#fff;border-radius:1rem;padding:1rem 1rem 1.1rem;box-shadow:0 1px 2px rgba(28,25,23,.06),0 14px 28px -20px rgba(28,25,23,.4)}
+.qz-bar{display:flex;gap:.3rem;margin:0 0 .8rem}
+.qz-bar span{flex:1;height:5px;border-radius:3px;background:#e3d8cd}
+.qz-bar span.on{background:#9B3B3B}
+.qz-count{margin:0 0 .3rem;font-size:.8rem;color:#6b5f56;font-weight:650;letter-spacing:.04em}
+.qz fieldset{border:0;margin:0;padding:0;min-width:0}
+.qz legend{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.3rem;line-height:1.25;padding:0;margin:0 0 .7rem}
+.qz-opts{display:flex;flex-direction:column;gap:.45rem}
+.qz-opt{position:relative;display:flex;align-items:center;min-height:48px;padding:.5rem .8rem;border:2px solid #e3d8cd;border-radius:.8rem;background:#fff;cursor:pointer;font-size:1rem;line-height:1.3;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.qz-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.qz-opt:hover{border-color:#c9a46a}
+.qz-opt:has(input:checked){border-color:#9B3B3B;background:#fbf3ee;box-shadow:0 0 0 1px #9B3B3B inset}
+.qz-opt:has(input:focus-visible){outline:3px solid #9B3B3B;outline-offset:2px}
+.qz-nav{display:flex;gap:.6rem;align-items:center;margin:.9rem 0 0;flex-wrap:wrap}
+.qz-nav .btn{margin:0}
+.qz-nav .btn[disabled]{opacity:.45;cursor:not-allowed}
+.qz-back{font:inherit;font-weight:650;min-height:44px;padding:.4rem .8rem;border:0;background:transparent;color:#9B3B3B;cursor:pointer;border-radius:999px;text-decoration:underline}
+.qz-res h2{font-family:Fraunces,Georgia,serif;font-size:1.45rem;margin:.1rem 0 .4rem}
+.qz-res h2:focus{outline:none}
+.qz-block{margin:.8rem 0 0;padding:.8rem .9rem;border-radius:.8rem;background:#fbf3ee}
+.qz-block h3{margin:0 0 .25rem;font-size:1rem}
+.qz-block p{margin:.15rem 0 0;font-size:.95rem;line-height:1.4}
+.qz-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 0;padding:0;list-style:none}
+.qz-tags li{padding:.2rem .6rem;border-radius:999px;background:#fff;border:1px solid #e3d8cd;font-size:.8rem;font-weight:600}
+.qz-note{margin:.8rem 0 0;font-size:.8rem;color:#4a3f36}
+.qz-static{max-width:40rem;margin:1.6rem auto 0}
+.qz-static h2{font-size:1.25rem}
+.qz-static ul{padding-left:1.1rem;margin:.4rem 0 0}
+.qz-static li{margin:.35rem 0;line-height:1.4}
+html.qz-on .qz-static{margin-top:1.2rem}
+/* the card keeps the height of the tallest question from first paint, so nothing below it moves while you answer */
+html.qz-on #qz{display:block;min-height:28.2rem;box-sizing:border-box}
+html.qz-on #qz[hidden]{display:block}
+@media (prefers-reduced-motion:no-preference){.qz-step{animation:qz-in .35s cubic-bezier(.2,.7,.2,1) both}@keyframes qz-in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}}
+@media (max-width:420px){.qz legend{font-size:1.15rem}.qz-card{padding:.9rem .8rem 1rem}}

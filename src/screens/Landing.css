@@ -699,6 +699,26 @@
   }
 }
 
+/* Cover try-it (site interactions r1): spacing inside the React landing */
+.hs-try {
+  max-width: 40rem;
+}
+.hs-try .qbx-h2 {
+  font-family: var(--font-display, Fraunces, Georgia, serif);
+  font-size: clamp(1.55rem, 3.5vw, 2rem);
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+  letter-spacing: -0.01em;
+}
+.hs-try .qbt-tool {
+  margin: 0.85rem 0;
+}
+@media (min-width: 760px) {
+  .hs-try {
+    max-width: 52rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hs-btn {
     transition: none;
