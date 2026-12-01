@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light only" />
     <meta name="theme-color" content="#F7F1EA" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="Quillbench Cover Check, a written critique of the cover you already have." />
+    <meta name="description" content="Cover Check is a written critique of the cover you already have. Sarah writes every note herself. Notes arrive within 7 business days of clock-start." />
     <link rel="canonical" href="https://quillbench.netlify.app/pricing/cover-check/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://quillbench.netlify.app/pricing/cover-check/" />
@@ -18,6 +18,7 @@
     <meta name="twitter:description" content="Quillbench Cover Check, a written critique of the cover you already have." />
     <meta name="twitter:image" content="https://quillbench.netlify.app/og-home.jpg" />
     <title>Quillbench | Cover Check</title>
+    <link rel="stylesheet" href="/css/qb-fx.css" />
     <style>
       html,body{background:#F7F1EA;color:#1C1917;color-scheme:light only;margin:0}
       body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1.25rem;line-height:1.55}
@@ -28,17 +29,29 @@
       .btn{display:inline-block;margin-top:1rem;padding:.9rem 1.35rem;border-radius:.65rem;background:#1C1917;color:#F7F1EA;text-decoration:none;font-weight:600;border:0;font-size:1rem}
       a{color:#b86a62}
       .eyebrow{letter-spacing:.04em;text-transform:uppercase;font-size:.75rem;color:#6b5f56;margin:0 0 .35rem}
-      .tag{font-size:.8rem;font-weight:600;color:#9b3b3b;vertical-align:middle}
+      .muted{color:#6b5f56}
+      /* QB-MARGIN-NOTES (CSS) */
+      .qb-mn{background:#fffcfa;border:1px solid #e3d8cd;border-left:3px solid #9B3B3B;border-radius:.5rem;padding:.75rem 1rem;margin-top:1rem}
+      .qb-mn p{margin:.3rem 0 0}
+      /* QB-DELIVERY-OPTIONS css */
+      .qb-do{background:#fffcfa;border:1px solid #e3d8cd;border-radius:.65rem;padding:.75rem 1rem;margin-top:1rem}
+      .qb-do h2{margin-top:.25rem}
+      .qb-do p{margin:.4rem 0 0}
+      .qb-do li{margin:.3rem 0}
+      /* QB-STORY-MATCH (CSS) */
+      .qb-sm{background:#fffcfa;border:1px solid #e3d8cd;border-radius:.65rem;padding:.75rem 1rem;margin-top:1rem}
+      .qb-sm p{margin:.3rem 0 0}
     </style>
+    <script defer src="/js/qb-count.js"></script>
   </head>
   <body>
     <p class="eyebrow">Already have a cover?</p>
     <h1>Cover Check</h1>
+    <p class="muted"><strong>Cover Check credit:</strong> bought a $29 Cover Check? The $29 comes off your $99 Cover Design: your discount code is sent within 2 business days, alongside your Cover Check notes. Enter it at the $99 checkout. Each code works once and expires 90 days after it's issued.</p>
     <p>A written critique of the cover you already have, so you know what's working, what's holding it back, and what to fix first.</p>
-<p>Drafted with AI tools, then read, edited and signed off by Quillbench.</p>
     <p class="price">$29</p>
     <p>One-time payment, <strong>$29 USD</strong>.</p>
-    <p>Not sure it stands out yet? Try the free <a href="/tools/shelf-test/">Shelf Test</a> — drop your cover onto a crowded genre shelf before you buy.</p>
+    <p style="font-size:.95rem;margin-top:.75rem"><a href="/pricing/cover-check/sample/">See a sample Cover Check</a></p>
     <h2>What you get</h2>
     <ul>
       <li>What works: the strongest things about your cover right now</li>
@@ -47,23 +60,93 @@
       <li>Suggested wording for your title, subtitle or tagline, if the text is part of the problem</li>
       <li>One thing you can do in 5 minutes</li>
       <li>One round of follow-up questions by email</li>
+      <li data-qb-margin-notes="r1">The Margin Notes: your notes laid out on one page, beside your cover, ready to save or share</li>
     </ul>
     <p>This is a written critique, not a redesign. You get notes, not new cover files.</p>
-<h2>Made it in Canva? I'll check it before you print</h2>
-<p>Students, poets, business authors and anyone who built a cover in Canva or another DIY tool: send it before you print, and get the notes above on your title, type, image, layout and color.</p>
+    <div class="qb-mn" data-qb-margin-notes="r1">
+      <p><strong>The Margin Notes</strong></p>
+      <p>Along with your written critique, your notes come laid out as one page, like an editor's notes in the margins of a book: your cover in the middle, and each note beside the part of the cover it's about. There are no scores or grades, just the notes.</p>
+      <p>It arrives in the same email as your critique. Save it, print it, or post it in your writing group if you want to. <a href="/pricing/cover-check/margin-notes-sample/">See an example page</a></p>
+    </div>
+    <section class="qb-do" aria-labelledby="qb-do-h">
+      <h2 id="qb-do-h">Pick how your notes arrive</h2>
+      <p>Every Cover Check comes with the written notes above. Pick one of these to go with them, at no extra cost. If you don't pick, you get marked-cover photos.</p>
+      <ul>
+        <li><strong>Marked-cover photos.</strong> Sarah marks up your cover on paper or a tablet, then sends you photos or an image of the marked cover, so you can see exactly where each note points.</li>
+        <li><strong>Voice memo.</strong> An 8 to 10 minute audio walk-through of your cover, in Sarah's own voice. It plays on any phone or computer.</li>
+        <li><strong>Cover Commentary.</strong> A 4 to 5 minute screen video. Sarah talks through your cover with a pointer on the image.</li>
+      </ul>
+      <p>Your pick arrives with your written notes, in the same 7 business days. Photos and recordings go only to you, attached to your notes email.</p>
+      <p><strong>Cover Commentary clip:</strong> if you pick Cover Commentary, you also get a 10 to 15 second clip from it that you're free to post. Quillbench won't share your clip, your video or your cover anywhere unless you say yes in writing. No answer means no.</p>
+    </section>
+    <!-- QB-STORY-MATCH: hidden by default; JS shows only while paid count is under 5. Fail closed. -->
+    <div class="qb-sm" data-qb-story-match="first-5" hidden>
+      <strong>Story Match, free with the first 5 Cover Checks</strong>
+      <p>For the first 5 Cover Check orders, at no extra cost, Sarah also reads your blurb and first 10 pages and tells you whether your cover promises the book inside.</p>
+    </div>
+    <h2>Made it in Canva? I'll check it before you print</h2>
+    <p>Students, poets, business authors and anyone who built a cover in Canva or another DIY tool: send it before you print, and get the notes above on your title, type, image, layout and color.</p>
     <h2>What to send</h2>
     <p>After you pay, Quillbench emails you within 1 business day. Reply to that email with:</p>
     <ul>
       <li>Your cover image attached (the front cover, as large as you have it)</li>
       <li>Your genre</li>
       <li>Your blurb, or a line about who your reader is</li>
+      <li data-qb-margin-notes="r1">Optional: one line on what you hope your cover tells a reader. Your Margin Notes page shows it next to what the cover says now.</li>
+      <li>Which one you'd like with your notes: marked-cover photos, voice memo or Cover Commentary (if you don't pick, you get marked-cover photos)</li>
+      <li>If you picked Cover Commentary: yes or no to Quillbench sharing a short clip of it publicly (no answer means no)</li>
+      <li data-qb-story-match="first-5" hidden>For Story Match (first 5 orders): also paste your first 10 pages</li>
     </ul>
-    <p>Delivered within <strong>5 business days</strong> of your clock-start date. Your clock starts the day Quillbench emails to confirm it has your cover, genre and blurb. Full refund before work starts. After that, refunds are case by case. Cover Check has two promises that are exceptions: a full refund if you get fewer than 3 usable fixes, and a refund if it's late. The promise: at least 3 fixes you can use, or a full refund. A usable fix is a specific, actionable change to the title, type, image, layout or color. If you get fewer than 3, email sarah@brundigebusiness.com within 14 days of delivery for a full refund. If your Cover Check is late, your $29 is refunded and you still get your Check. Work starts on your clock-start date. <a href="/refund/">Refund policy</a></p>
-    <p>Each Cover Check is drafted with AI tools. Quillbench then reads every word, edits what needs it and signs off before it's sent to you.</p>
-<p>A real person signs off on every Cover Check. Talk to a real person: email Quillbench at <a href="mailto:sarah@brundigebusiness.com">sarah@brundigebusiness.com</a>.</p>
-    <a class="btn" href="https://buy.stripe.com/dRm8wHeKigs53SH1DFfbq03">Get Cover Check $29</a>
+    <p class="muted" style="margin:0 0 .75rem;font-size:.85rem">Your cover is used only for your critique. Ask anytime and we'll delete it.</p>
+    <p>Delivered within <strong>7 business days</strong> of your clock-start date. Your clock starts the day Quillbench emails to confirm it has your cover, genre and blurb. Full refund within 5 business days of receiving your critique, no reason needed. Your critique is emailed to you from sarah@brundigebusiness.com; your 5-business-day refund window starts the day it arrives. Work starts on your clock-start date. <a href="/refund/">Refund policy</a></p>
+    <p>A real person signs off on every Cover Check. Talk to a real person: email Quillbench at <a href="mailto:sarah@brundigebusiness.com">sarah@brundigebusiness.com</a>.</p>
+    <a class="btn" id="buy" href="https://buy.stripe.com/dRm8wHeKigs53SH1DFfbq03">Get Cover Check $29</a>
     <p style="margin-top:1.75rem">Want a new cover instead? <a href="/pricing/cover">Cover Design</a> is $99.</p>
-    <p><a href="/">Quillbench home</a> · <a href="/tools/shelf-test/">Shelf Test</a> · <a href="/tools/cover-brief/">Cover Brief</a> · <a href="/refund/">Refunds</a> · <a href="/support/">Support</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a></p>
+    <p><a href="/">Quillbench home</a> · <a href="/tools/shelf-test/">Shelf Test</a> · <a href="/tools/cover-brief/">Cover Brief</a> · <a href="/quiz/">Style quiz</a> · <a href="/refund/">Refunds</a> · <a href="/support/">Support</a> · <a href="/faq/">FAQ</a> · <a href="/privacy/">Privacy</a></p>
     <p class="qb-addr" style="margin-top:.75rem;font-size:.85rem;color:#6b5f56">Brundige Business, 1401 Lavaca St PMB 41086, Austin, TX 78701</p>
+    <script>
+      (function () {
+        var btn = document.getElementById("buy");
+        if (!btn) return;
+        var LINK = btn.getAttribute("href");
+        var LABEL = "Get Cover Check $29";
+        var busy = false;
+        window.addEventListener("pageshow", function () { busy = false; btn.textContent = LABEL; btn.removeAttribute("aria-busy"); });
+        btn.addEventListener("click", function (ev) {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+          ev.preventDefault();
+          if (busy) return;
+          busy = true;
+          btn.textContent = "Opening checkout…";
+          btn.setAttribute("aria-busy", "true");
+          var done = false;
+          function fallback() { if (done) return; done = true; location.assign(LINK); }
+          var timer = setTimeout(fallback, 12000);
+          fetch("/.netlify/functions/create-checkout-session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ packageId: "cover-check", cancelUrl: location.origin + "/pricing/cover-check/?checkout=cancel" }),
+          })
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (x) {
+              if (done) return;
+              if (x.ok && x.d && typeof x.d.url === "string" && /^https:\/\/checkout\.stripe\.com\//.test(x.d.url)) {
+                done = true; clearTimeout(timer); location.assign(x.d.url); return;
+              }
+              clearTimeout(timer); fallback();
+            })
+            .catch(function () { clearTimeout(timer); fallback(); });
+        });
+      })();
+    </script>
+    <!-- QB-STORY-MATCH (JS): show blocks only while open===true. Fail closed. -->
+    <script>
+    (function(){var els=document.querySelectorAll("[data-qb-story-match]");if(!els.length||!window.fetch)return;
+    var live=/^(www\.)?quillbench\.(app|netlify\.app)$/.test(location.hostname);
+    var m=live?null:/[?&]sm_fixture=(\d{1,2}|err)(?:&|$)/.exec(location.search);
+    var late=false,t=setTimeout(function(){late=true},4000);
+    fetch("/.netlify/functions/story-match-status"+(m?"?fixture="+m[1]:""),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){clearTimeout(t);if(late||!d||d.open!==true)return;for(var i=0;i<els.length;i++)els[i].hidden=false;}).catch(function(){});})();
+    </script>
+    <script src="/js/qb-fx.js" defer></script>
   </body>
 </html>

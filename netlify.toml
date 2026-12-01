@@ -138,6 +138,54 @@
   force = false
 
 [[redirects]]
+  from = "/quiz"
+  to = "/quiz/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/quiz/"
+  to = "/quiz/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/portfolio"
+  to = "/portfolio/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/portfolio/"
+  to = "/portfolio/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/pricing/cover-check/sample"
+  to = "/pricing/cover-check/sample/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/pricing/cover-check/sample/"
+  to = "/pricing/cover-check/sample/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/pricing/cover-check/margin-notes-sample"
+  to = "/pricing/cover-check/margin-notes-sample/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/pricing/cover-check/margin-notes-sample/"
+  to = "/pricing/cover-check/margin-notes-sample/index.html"
+  status = 200
+  force = false
+
+[[redirects]]
   from = "/stats"
   to = "/.netlify/functions/visits-stats"
   status = 200

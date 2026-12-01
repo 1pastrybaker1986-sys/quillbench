@@ -13,6 +13,17 @@ import type { Session } from "../lib/types";
 import Nib from "../components/Nib";
 import "./Landing.css";
 
+/** Load a stylesheet or script once (homepage cover try-it uses public/js/qb-try.js). */
+function ensureAsset(tag: "link" | "script", attrs: Record<string, string>) {
+  const key = attrs.href || attrs.src;
+  if (!key) return;
+  const sel = tag === "link" ? `link[href="${key}"]` : `script[src="${key}"]`;
+  if (document.querySelector(sel)) return;
+  const el = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+  document.head.appendChild(el);
+}
+
 type Props = {
   onSignedIn: (session: Session) => void;
   onScanStart: () => void;
@@ -138,10 +149,32 @@ export default function Landing({ onSignedIn, onScanStart, onOpenPrivacy, onOpen
           void buy("studio-bundle");
         }, 120);
       }
+      if (params.get("try") === "1" || window.location.hash === "#try") {
+        window.setTimeout(() => {
+          document.getElementById("try")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      }
     } catch {
       /* ignore */
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- boot deep-link once
+  }, []);
+
+  // Homepage cover try-it: client-only heuristics from public/js/qb-try.js (no upload).
+  // Load the script after this section mounts so #qbt-tool exists when the IIFE runs.
+  useEffect(() => {
+    ensureAsset("link", { rel: "stylesheet", href: "/css/qb-try.css" });
+    ensureAsset("link", { rel: "stylesheet", href: "/css/qb-fx.css" });
+    ensureAsset("script", { src: "/js/qb-fx.js", defer: "" });
+    const prev = document.querySelector('script[data-qb-try="1"]');
+    if (prev) prev.remove();
+    const s = document.createElement("script");
+    s.src = `/js/qb-try.js?t=${Date.now()}`;
+    s.dataset.qbTry = "1";
+    document.body.appendChild(s);
+    return () => {
+      s.remove();
+    };
   }, []);
 
   async function continueWithEmail(e: FormEvent) {
@@ -250,6 +283,52 @@ export default function Landing({ onSignedIn, onScanStart, onOpenPrivacy, onOpen
           </figure>
         </section>
 
+        <section className="hs-section hs-try" id="try" aria-label="Try your cover">
+          <h2 className="qbx-h2">Try your cover</h2>
+          <p className="qbt-lede">
+            See how a cover reads at small size. Your image stays on your device. Nothing is
+            uploaded.
+          </p>
+          <div className="qbt-tool" id="qbt-tool" hidden>
+            <div className="qbt-pick" id="qbt-pick">
+              <input
+                id="qbt-file"
+                className="qbt-file"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+              />
+              <label className="qbt-drop" id="qbt-drop" htmlFor="qbt-file">
+                <span className="qbt-drop-main">Choose a cover image</span>
+                <span className="qbt-drop-sub">JPG, PNG or WebP. On a computer you can drop one here.</span>
+              </label>
+              <button type="button" className="qbt-btn" id="qbt-demo">
+                Try it on the Eden&rsquo;s Fall cover
+              </button>
+            </div>
+            <p className="qbt-err" id="qbt-err" role="alert" hidden></p>
+            <div className="qbt-out" id="qbt-out" hidden>
+              <div className="qbt-thumbs" id="qbt-thumbs"></div>
+              <div className="qbt-res">
+                <ul className="qbt-rows" id="qbt-rows" aria-live="polite"></ul>
+                <div className="qbt-actions">
+                  <button type="button" className="qbt-btn" id="qbt-again">
+                    Try another cover
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p className="qbt-nojs">This tool needs scripts turned on in your browser.</p>
+          <p className="qbt-note">
+            A quick, general look done in your browser. It is not a critique of your design. For
+            written notes on what to fix first, see{" "}
+            <a href="/pricing/cover-check/">Cover Check, $29</a>.
+          </p>
+          <p className="qbt-more">
+            <a href="/quiz/">Not sure of your style? Take the 1 minute style quiz.</a>
+          </p>
+        </section>
+
         <section className="hs-section hs-cover" id="landing-cover" aria-labelledby="cover-heading">
           <div className="hs-card hs-cover-card">
             <div className="hs-cover-what">
@@ -298,6 +377,9 @@ export default function Landing({ onSignedIn, onScanStart, onOpenPrivacy, onOpen
               </button>
               <a className="hs-text-link" href="/pricing/cover/">
                 Full Cover Design details
+              </a>
+              <a className="hs-text-link" href="/portfolio/">
+                See sample covers
               </a>
               {note("cover-design")}
             </div>
@@ -416,9 +498,10 @@ export default function Landing({ onSignedIn, onScanStart, onOpenPrivacy, onOpen
               </button>
             </div>
             <p className="hs-muted hs-small">
-              Already have a cover? Try the free <a href="/tools/shelf-test/">Shelf Test</a>, or
-              the free <a href="/tools/cover-brief/">Cover Brief tool</a> — it turns
-              your ideas into a brief and works out your spine width and cover sizes.
+              Already have a cover? Try your cover above, take the{" "}
+              <a href="/quiz/">style quiz</a>, or use the free{" "}
+              <a href="/tools/shelf-test/">Shelf Test</a> and{" "}
+              <a href="/tools/cover-brief/">Cover Brief</a> tools.
             </p>
           </div>
 
