@@ -1,6 +1,7 @@
 /**
  * Story Match first-5 helper. Counts paid Cover Check Checkout Sessions created
- * at or after STORY_MATCH_START. Fail closed when Stripe is unavailable.
+ * at or after STORY_MATCH_START. Fail closed when Stripe is unavailable, when
+ * paid is 0 (go-live: hide until a paid Cover Check lands), or when the cap is met.
  */
 export const STORY_MATCH_CAP = 5;
 
@@ -33,11 +34,12 @@ export function isCoverCheckSession(session) {
 export function summarizePaid(paidCount, cap = STORY_MATCH_CAP) {
   const paid = Math.max(0, Number(paidCount) || 0);
   const remaining = Math.max(0, cap - paid);
+  // Fail closed at 0/5: do not surface Story Match until at least one paid Cover Check.
   return {
     cap,
     paid,
     remaining,
-    open: paid < cap,
+    open: paid > 0 && paid < cap,
   };
 }
 

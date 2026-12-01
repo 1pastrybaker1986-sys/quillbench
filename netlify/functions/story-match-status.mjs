@@ -2,7 +2,7 @@
  * Read-only Story Match status for Cover Check first-5.
  * GET /.netlify/functions/story-match-status
  * Preview hosts may pass ?fixture=4|5|6|err for proof.
- * Fail closed: non-OK / missing key / Stripe errors → caller keeps Story Match hidden.
+ * Fail closed: paid===0 / non-OK / missing key / Stripe errors → caller keeps Story Match hidden.
  */
 import Stripe from "stripe";
 import {
