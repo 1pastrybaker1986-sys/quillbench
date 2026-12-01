@@ -1,77 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://quillbench.netlify.app/</loc>
+    <loc>https://quillbench.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/waitlist</loc>
+    <loc>https://quillbench.app/waitlist</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/pricing/</loc>
+    <loc>https://quillbench.app/pricing/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/pricing/bundle/</loc>
+    <loc>https://quillbench.app/pricing/bundle/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/pricing/cover/</loc>
+    <loc>https://quillbench.app/pricing/cover/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/pricing/cover-check/</loc>
+    <loc>https://quillbench.app/pricing/cover-check/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/tools/cover-brief/</loc>
+    <loc>https://quillbench.app/tools/cover-brief/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/tools/shelf-test/</loc>
+    <loc>https://quillbench.app/tools/shelf-test/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/refund/</loc>
+    <loc>https://quillbench.app/refund/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/support/</loc>
+    <loc>https://quillbench.app/support/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/case-study/down-is-where-you-land/</loc>
+    <loc>https://quillbench.app/case-study/down-is-where-you-land/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/faq/</loc>
+    <loc>https://quillbench.app/faq/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/terms/</loc>
+    <loc>https://quillbench.app/terms/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/quiz/</loc>
+    <loc>https://quillbench.app/quiz/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://quillbench.netlify.app/portfolio/</loc>
+    <loc>https://quillbench.app/portfolio/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
