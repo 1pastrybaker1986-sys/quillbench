@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quillbench.netlify.app/sitemap.xml
+Sitemap: https://quillbench.app/sitemap.xml
