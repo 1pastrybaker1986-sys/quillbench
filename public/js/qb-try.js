@@ -130,5 +130,16 @@
   drop.addEventListener("drop", function (e) { handle(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
   demo.addEventListener("click", function () { loadUrl(DEMO, false); });
   again.addEventListener("click", function () { out.hidden = true; pick.hidden = false; err.hidden = true; });
+  // After a result, surface Cover Check as the paid next step (same path as Shelf Test / quiz).
+  (function ensureCheckCta() {
+    var actions = out && out.querySelector(".qbt-actions");
+    if (!actions || actions.querySelector("[data-cta='try_result_cover_check']")) return;
+    var a = d.createElement("a");
+    a.className = "qbt-btn qbt-btn-check";
+    a.href = "/pricing/cover-check/";
+    a.setAttribute("data-cta", "try_result_cover_check");
+    a.textContent = "Get Cover Check, $29";
+    actions.appendChild(a);
+  })();
   window.__qbt = 1;
 })();

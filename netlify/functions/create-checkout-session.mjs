@@ -6,6 +6,7 @@ import Stripe from "stripe";
 
 // full-edit and marketing removed Sep 30 2026 (Sarah approved packet v2, 9:52 AM): deliverables undefined, archived.
 const ALLOWED_PACKAGES = new Set([
+  "cover-check",
   "cover-design",
   "studio-bundle",
 ]);
@@ -32,9 +33,15 @@ function sameOriginOr(candidate, origin, fallback) {
 
 const PRICE_ENV_BY_PACKAGE = {
   "full-edit": "STRIPE_PRICE_FULL_EDIT",
+  "cover-check": "STRIPE_PRICE_COVER_CHECK",
   "cover-design": "STRIPE_PRICE_COVER_DESIGN",
   marketing: "STRIPE_PRICE_MARKETING",
   "studio-bundle": "STRIPE_PRICE_STUDIO_BUNDLE",
+};
+
+/** Dedicated thank-you pages when the package has its own post-pay path. */
+const SUCCESS_PATH_BY_PACKAGE = {
+  "cover-check": "/thank-you/cover-check/",
 };
 
 
@@ -130,15 +137,20 @@ export async function handler(event) {
 
   if (!ALLOWED_PACKAGES.has(packageId)) {
     return json(400, {
-      error: "Invalid packageId. Allowed: cover-design, studio-bundle.",
+      error: "Invalid packageId. Allowed: cover-check, cover-design, studio-bundle.",
     });
   }
 
   // Success/cancel URLs are built on the server (packet softlaunch-successurl v1 item c, Rook 9:55 AM).
   // The client's successUrl is ignored so no caller can redirect buyers elsewhere.
   const origin = siteOrigin(event);
-  const serverSuccessUrl = `${origin}/thank-you/?pkg=${encodeURIComponent(packageId)}&session_id={CHECKOUT_SESSION_ID}`;
-  const serverCancelUrl = sameOriginOr(cancelUrl, origin, `${origin}/?checkout=cancel&pkg=${encodeURIComponent(packageId)}`);
+  const successPath = SUCCESS_PATH_BY_PACKAGE[packageId] || "/thank-you/";
+  const serverSuccessUrl = `${origin}${successPath}?pkg=${encodeURIComponent(packageId)}&session_id={CHECKOUT_SESSION_ID}`;
+  const defaultCancel =
+    packageId === "cover-check"
+      ? `${origin}/pricing/cover-check/?checkout=cancel`
+      : `${origin}/?checkout=cancel&pkg=${encodeURIComponent(packageId)}`;
+  const serverCancelUrl = sameOriginOr(cancelUrl, origin, defaultCancel);
 
   const priceId = resolvePriceId(packageId, clientPriceId);
   if (!priceId) {
@@ -173,8 +185,8 @@ export async function handler(event) {
         ...fields,
         allow_promotion_codes: true,
       });
-    } else if (packageId === "cover-design") {
-      // Cover Design is a fixed $99; no promo-code field (Rook prod OK, Sep 29).
+    } else if (packageId === "cover-design" || packageId === "cover-check") {
+      // Cover Design $99 and Cover Check $29 are fixed catalog prices; no promo-code field.
       session = await createCheckoutSession(stripe, fields);
     } else {
       session = await createCheckoutSession(stripe, {

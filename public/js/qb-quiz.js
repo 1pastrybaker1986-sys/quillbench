@@ -16,9 +16,9 @@
   };
   var STAGE = {
     idea: { h: "Start with the free Cover Brief tool", p: "Turn your idea into a clear brief, work out spine width and cover sizes, then decide if you want Cover Design.", href: "/tools/cover-brief/", cta: "Open the Cover Brief tool", id: "quiz_brief" },
-    have: { h: "Start with a Cover Check, $29", p: "Written notes on the cover you already have: what works, what is holding it back, and what to fix first. The $29 is credited toward Cover Design.", href: "/pricing/cover-check/", cta: "See Cover Check $29", id: "quiz_cover_check" },
-    "new": { h: "Cover Design, $99", p: "An ebook front cover, a 2400x2400 audiobook cover and a 3D book mockup, with 2 rounds of changes.", href: "/pricing/cover/", cta: "See Cover Design $99", id: "quiz_cover_design" },
-    all: { h: "Studio Bundle, $499", p: "The cover, the print wrap, a proofread up to 40,000 words and a blurb polish, with 5 rounds included.", href: "/pricing/bundle/", cta: "See Studio Bundle $499", id: "quiz_bundle" }
+    have: { h: "Start with a Cover Check, $29", p: "Written notes on the cover you already have: what works, what is holding it back, and what to fix first. Delivered in 7 business days. The $29 is credited toward Cover Design.", href: "/pricing/cover-check/", cta: "Get Cover Check $29", id: "quiz_cover_check" },
+    "new": { h: "Cover Design, $99", p: "An ebook front cover, a 2400x2400 audiobook cover and a 3D book mockup, with 2 rounds of changes. Already have a cover you want checked first? Cover Check is $29.", href: "/pricing/cover/", cta: "See Cover Design $99", id: "quiz_cover_design" },
+    all: { h: "Studio Bundle, $499", p: "The cover, the print wrap, a proofread up to 40,000 words and a blurb polish, with 5 rounds included. Prefer a smaller first step? Cover Check is $29.", href: "/pricing/bundle/", cta: "See Studio Bundle $499", id: "quiz_bundle" }
   };
   var ans = {}, step = 0, card = d.getElementById("qz-card");
   function el(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
