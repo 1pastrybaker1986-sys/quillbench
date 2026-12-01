@@ -30,12 +30,20 @@ type GoTrueUser = {
 
 let authClient: GoTrueClient | null = null;
 
+/**
+ * GoTrue API base URL.
+ *
+ * In the browser always use same-origin `/.netlify/identity` so a mis-set
+ * VITE_NETLIFY_IDENTITY_URL (e.g. https://quillbench.netlify.app/...) cannot
+ * make quillbench.app cross-origin call Identity and fail CORS.
+ * Absolute env override is only for non-browser digs / tests.
+ */
 export function identityApiUrl(): string {
-  const fromEnv = (import.meta.env.VITE_NETLIFY_IDENTITY_URL as string | undefined)?.trim();
-  if (fromEnv) return fromEnv.replace(/\/$/, "");
   if (typeof window !== "undefined" && window.location?.origin) {
     return `${window.location.origin}/.netlify/identity`;
   }
+  const fromEnv = (import.meta.env.VITE_NETLIFY_IDENTITY_URL as string | undefined)?.trim();
+  if (fromEnv) return fromEnv.replace(/\/$/, "");
   return "/.netlify/identity";
 }
 
